@@ -1,6 +1,3 @@
-
-
-
 #define DROP_COMBAT_TIME -50
 #define PARRY 3
 #define BLOCK 2
@@ -25,8 +22,8 @@ mob
 	var/static/MAX_PARRY_CHANCE = 42
 	var/static/PARRY_LEVEL_DIFFERENCE = 70
 
-	var/combat_timestamp = -1#INF // Used to clock combat time.
-	var/static/const/time_to_outofcombat = 50 // 50 deciseconds
+	var/combat_timestamp = -1#INF 				// Used to clock combat time.
+	var/static/const/time_to_outofcombat = 50 	// 50 deciseconds
 	var/in_combat = FALSE
 	var/is_dead = FALSE
 	var/can_respawn = TRUE
@@ -51,8 +48,8 @@ mob
 	var/stat_block_chance = 34
 	var/stat_crit_chance = 21
 	var/stat_cooldown_reduction = 25
-	var/stat_hp_regen = 1.0 // normalized
-	var/stat_mana_regen = 1.0 // normalized
+	var/stat_hp_regen = 1.0 			// normalized
+	var/stat_mana_regen = 1.0 			// normalized
 
 	// Aura buffer
 	var/tmp/alist/auras = alist()
@@ -121,6 +118,7 @@ mob/proc
 					hp += max_hp
 					is_dead = FALSE
 					loc = spawn_loc
+
 					////GetEventManager().raise_event("respawn", list(src, world.time))
 		else
 			if(vars["home_loc"])
@@ -212,8 +210,6 @@ mob/proc
 
 
 	parry_probability(mob/attacker)
-		//a = Attacker's level
-		//d = defender's level
 		var
 			level_diff = clamp(src.level-attacker.level, -PARRY_LEVEL_DIFFERENCE, PARRY_LEVEL_DIFFERENCE)
 			chance = 5 + (level_diff/PARRY_LEVEL_DIFFERENCE) * MAX_PARRY_CHANCE
@@ -252,22 +248,6 @@ mob/proc
 		for(var/aura/debuff/a in auras)
 			r += a
 		return r
-
-	/*
-	// DEPRECATED ??
-
-	remove_health(var/amt, mob/s=null)
-		// amt: amount of damage
-		// s: person who did damage
-		hp -= max( hp - round(amt), 0)
-		if(death_check())
-			if(istype(src,/mob/player))
-				s.kills++
-				s:GiveExperience(reward_experience)
-				s.money += round(reward_money)
-				s.client.AddGameLog("You have defeated [src:name]!<font color=purple>+[reward_experience] exp!\n+[reward_money] money!</font>")
-	*/
-
 
 	remove_hp(damage, damage_type=PHYSICAL, mob/source, crit)
 		src.hp -= damage

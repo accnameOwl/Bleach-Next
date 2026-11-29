@@ -283,38 +283,6 @@ mob/proc
 		if(client)
 			client?.dirty_stat("hp")
 
-	combat_maptext(damage, damage_type = PHYSICAL)
-		var/obj/o = new()
-		o.maptext = damage
-		o.alpha = 255
-		o.filters += filter(type="drop_shadow", x=0, y=0, size=2, offset=0, color=rgb(0,0,0))
-		o.pixel_y = 18
-		o.pixel_x = rand(-8,8)//pick random offset
-		o.plane = EFFECTS_PLANE
-
-		vis_contents += o
-
-		// create animation
-		var/dur = 15
-		//var/matrix/m = matrix() // not entirely sure what i wanted to here....
-
-		// change color if reiatsu based.
-		if(damage_type == MAGIC)
-			o.color = rgb(80,80,255,255)
-		// TODO: IF CRIT
-		/*
-		m.Scale(1.2,1.2)
-		animate(o, transform=m)
-		*/
-
-		// translate over time, by 16 pixels in y direction.
-		animate(o, pixel_y=46, time=dur,easing=CIRCULAR_EASING|EASE_OUT)
-		animate(o, alpha=0,time=dur, easing=CIRCULAR_EASING|EASE_IN)
-		// remove after duration.
-		spawn(dur)
-			vis_contents -= o
-			o = null
-
 
 // Get mobs within radius of "R"
 atom

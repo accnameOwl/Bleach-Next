@@ -33,7 +33,7 @@ obj/damage_text
 		animate(src, maptext_y=32, time=20, easing = SINE_EASING)
 
 proc
-	f_damage(turf/location, damage_text, damage_type=0, crit=0)
+	f_damage(turf/location, damage_text, damage_type=0, crit=FALSE)
 		set waitfor = 0
 
 		if(damage_text >= 1000000)
@@ -42,5 +42,15 @@ proc
 			damage_text = "[round(damage_text/1000,0.005)]K"
 
 		var/obj/damage_text/dt = new(location, damage_text, damage_type, crit)
-		spawn(20) dt.Del()
 
+		if(is_crit)
+			dt.transform = matrix().Scale(2)
+
+		
+		animate(dt, pixel_y=46, time=dur,easing=CIRCULAR_EASING|EASE_OUT)
+		animate(dt, alpha=0,time=dur, easing=CIRCULAR_EASING|EASE_IN)
+
+		var/timeout = world.time+20
+		while(dt && timeout > world.time)
+			sleep(10/world.fps)
+		dt = initial()

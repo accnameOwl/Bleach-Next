@@ -6,6 +6,8 @@
 #define COLOR_ATK "#fc4503"
 #define COLOR_ATK_CRIT "#d2fc03"
 #define COLOR_DEF "#839196"
+#define COLOR_HEAL "#13ad39"
+#define COLOR_HEAL_CRIT "#4fd551ff"
 
 proc/damage_text_color(text, damage_color="")
 	return "<font color=[damage_color]>[text]</font>"
@@ -24,16 +26,20 @@ obj/damage_text
 
 		step_x += rand(-10,10)
 
-		if(damage_type == MAGIC)
-			maptext = crit ? damage_text_color(text, COLOR_REI_CRIT) : damage_text_color(text, COLOR_REI)
+		if(damage_type == TYPE_MAGIC)
+			text = crit ? damage_text_color(text, COLOR_REI_CRIT) : damage_text_color(text, COLOR_REI)
 
-		if(damage_type == PHYSICAL)
-			maptext = crit ? damage_text_color(text, COLOR_ATK_CRIT) : damage_text_color(text, COLOR_ATK)
-		maptext = Bold(maptext)
+		if(damage_type == TYPE_PHYSICAL)
+			text = crit ? damage_text_color(text, COLOR_ATK_CRIT) : damage_text_color(text, COLOR_ATK)
+		
+		if(damage_type == TYPE_HEAL)
+			text = crit ? damage_text_color(text, COLOR_HEAL_CRIT) : damage_text_color(text, COLOR_HEAL)
+
+		maptext = Bold(text)
 		animate(src, maptext_y=32, time=20, easing = SINE_EASING)
 
 proc
-	f_damage(turf/location, damage_text, damage_type=0, crit=FALSE)
+	f_damage(turf/location, damage_text, damage_type=0, is_crit=FALSE)
 		set waitfor = 0
 
 		if(damage_text >= 1000000)
@@ -41,16 +47,16 @@ proc
 		else if(damage_text>=1000)
 			damage_text = "[round(damage_text/1000,0.005)]K"
 
-		var/obj/damage_text/dt = new(location, damage_text, damage_type, crit)
+		var/obj/damage_text/dt = new(location, damage_text, damage_type, is_crit)
 
 		if(is_crit)
 			dt.transform = matrix().Scale(2)
 
-		
-		animate(dt, pixel_y=46, time=dur,easing=CIRCULAR_EASING|EASE_OUT)
-		animate(dt, alpha=0,time=dur, easing=CIRCULAR_EASING|EASE_IN)
+		var/duration = 20
+		animate(dt, pixel_y=46, time=duration,easing=CIRCULAR_EASING|EASE_OUT)
+		animate(dt, alpha=0,time=duration, easing=CIRCULAR_EASING|EASE_IN)
 
-		var/timeout = world.time+20
+		var/timeout = world.time+duration
 		while(dt && timeout > world.time)
 			sleep(10/world.fps)
-		dt = initial()
+		dt = initial(dt)

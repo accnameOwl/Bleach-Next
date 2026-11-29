@@ -14,8 +14,10 @@
 
 
 // Damage type
-var/global/const/PHYSICAL = 1
-var/global/const/MAGIC = 2
+var/global/const
+	TYPE_PHYSICAL = 1
+	TYPE_MAGIC = 2
+	TYPE_HEAL = 3
 
 mob
 	var/static/MIN_PARRY_CHANCE = 2
@@ -125,18 +127,18 @@ mob/proc
 				spawn(respawn_time)
 					loc = src:home_loc
 
-	take_damage(mob/attacker, damage_amount, damage_type = PHYSICAL)
+	take_damage(mob/attacker, damage_amount, damage_type = TYPE_PHYSICAL)
 		if(!in_combat)
 			enter_combat()
 		combat_timestamp()
 		// 1. Check Parry
 
-		if(damage_type == PHYSICAL && prob(parry_probability(attacker)))
+		if(damage_type == TYPE_PHYSICAL && prob(parry_probability(attacker)))
 			return 0
 
 		// 2. Check block -> Mitigate
 		if(prob(stat_block_chance))
-			if(damage_type == MAGIC)
+			if(damage_type == TYPE_MAGIC)
 				damage_amount *= 0.75 // half the
 			else
 				damage_amount *= 0.5
@@ -172,11 +174,11 @@ mob/proc
 
 	damage_summary() as /alist
 		return alist(
-			PHYSICAL=calculate_damage(stat_attack, PHYSICAL),
-			MAGIC=calculate_damage(stat_reiatsu, MAGIC),
+			(TYPE_PHYSICAL)=calculate_damage(stat_attack, TYPE_PHYSICAL),
+			(TYPE_MAGIC)=calculate_damage(stat_reiatsu, TYPE_MAGIC),
 			)
 
-	calculate_damage(damage_amount = 0, damage_type = PHYSICAL)
+	calculate_damage(damage_amount = 0, damage_type = TYPE_PHYSICAL)
 		var/aura_bonus = 0
 		// 1. Apply aura bonuses
 		for(var/aura/a in auras)
@@ -249,36 +251,36 @@ mob/proc
 			r += a
 		return r
 
-	remove_hp(damage, damage_type=PHYSICAL, mob/source, crit)
+	remove_hp(damage, damage_type=TYPE_PHYSICAL, mob/source, crit)
 		src.hp -= damage
 
 
-		//GetEventManager().raise_event("health_changed", list(src, hp, max_hp))
+		//GetEventManager().raise_event("TYPE_HEALth_changed", list(src, hp, max_hp))
 		//GetEventManager().raise_event("receive_damage", list(src, source, damage, damage_type))
 
 		if(client)
 			client?.dirty_stat("hp")
 
-	restore_hp(heal_amount, mob/source)
-		src.hp += heal_amount
+	restore_hp(TYPE_HEAL_amount, mob/source, is_crit=FALSE)
+		src.hp += TYPE_HEAL_amount
 
-		//GetEventManager().raise_event("health_changed", list(src, heal_amount, source))
-		//GetEventManager().raise_event("receive_healing", list(src, source, heal_amount))
+		//GetEventManager().raise_event("TYPE_HEALth_changed", list(src, TYPE_HEAL_amount, source))
+		//GetEventManager().raise_event("receive_TYPE_HEALing", list(src, source, TYPE_HEAL_amount))
 
-		Printlog("mob.restore_hp() : [src]([src.type]): value = [heal_amount], hp = [hp]")
+		Printlog("mob.restore_hp() : [src]([src.type]): value = [TYPE_HEAL_amount], hp = [hp]")
 
 		if(hp >= max_hp)
 			hp = max_hp
 
 		// combat_maptext
 		else
-			if(heal_amount >= 1000000)
-				heal_amount = "[round(heal_amount/1000000,0.005)]M"
-			else if(heal_amount>=1000)
-				heal_amount = "[round(heal_amount/1000,0.005)]K"
-			heal_amount="<font color=#66F>[heal_amount]</font>"
+			if(TYPE_HEAL_amount >= 1000000)
+				TYPE_HEAL_amount = "[round(TYPE_HEAL_amount/1000000,0.005)]M"
+			else if(TYPE_HEAL_amount>=1000)
+				TYPE_HEAL_amount = "[round(TYPE_HEAL_amount/1000,0.005)]K"
+			TYPE_HEAL_amount="<font color=#66F>[TYPE_HEAL_amount]</font>"
 
-		combat_maptext(heal_amount, null)
+		f_damage(src.loc, TYPE_HEAL_amount, TYPE_HEAL, is_crit)
 
 		if(client)
 			client?.dirty_stat("hp")

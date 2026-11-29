@@ -4,8 +4,8 @@ spell/bala
 	id = "spell_bala"
 
 	duration = SECOND(10)
-	damage_multiplier = alist(PHYSICAL=0, MAGIC=0.5)
-	damage_type = MAGIC
+	damage_multiplier = alist((TYPE_PHYSICAL)=0, (TYPE_MAGIC)=0.5)
+	damage_type = TYPE_MAGIC
 
 	step_speed = 30
 

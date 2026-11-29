@@ -4,8 +4,8 @@ spell/wide_projectile/getsuga_tensho
 	id = "spell_getsuga"
 
 	duration = SECOND(10)
-	damage_multiplier = alist(PHYSICAL=1.5, MAGIC=0)
-	damage_type = PHYSICAL
+	damage_multiplier = alist((TYPE_PHYSICAL)=1.5, (TYPE_MAGIC)=0)
+	damage_type = TYPE_PHYSICAL
 
 	step_speed = 36
 
@@ -29,8 +29,8 @@ spell/wide_projectile/getsuga_tensho_black
 	id = "spell_getsuga"
 
 	duration = SECOND(10)
-	damage_multiplier = alist(PHYSICAL=1.5, MAGIC=0)
-	damage_type = PHYSICAL
+	damage_multiplier = alist((TYPE_PHYSICAL)=1.5, (TYPE_MAGIC)=0)
+	damage_type = TYPE_PHYSICAL
 
 	step_speed = 36
 

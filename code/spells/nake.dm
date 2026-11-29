@@ -4,8 +4,8 @@ spell/wide_projectile/nake
 	id = "spell_nake"
 
 	duration = SECOND(10)
-	damage_multiplier = alist(PHYSICAL=0.5, MAGIC=1.2)
-	damage_type = MAGIC
+	damage_multiplier = alist(TYPE_PHYSICAL=0.5, TYPE_MAGIC=1.2)
+	damage_type = TYPE_MAGIC
 
 	step_speed = 30
 

@@ -27,7 +27,11 @@
 // END_PREFERENCES
 
 // BEGIN_INCLUDE
-#include "ext/debug.dm"
+#include "code\global\debug.dm"
+#include "code\global\f_damage.dm"
+#include "code\global\json.dm"
+#include "code\global\Watcher.dm"
+#include "code\global\Weakrefs.dm"
 #include "Bleach Next.dm"
 #include "_defines\_define.dm"
 #include "_defines\damagetype.dm"
@@ -92,9 +96,6 @@
 #include "code\core\savesystem.dm"
 #include "code\core\spell.dm"
 #include "code\core\tick.dm"
-#include "code\core\Watcher.dm"
-#include "code\core\Weakrefs.dm"
-#include "code\global\f_damage.dm"
 #include "code\mob\hair.dm"
 #include "code\mob\races.dm"
 #include "code\mob\shinigami_squad.dm"

@@ -20,7 +20,7 @@ aura
 			return
 		is_overtime()
 			return end_time ? (world.time > end_time) : 0
-		on_calculate_damage(damage=0, damage_type = PHYSICAL)
+		on_calculate_damage(damage=0, damage_type = TYPE_PHYSICAL)
 			return
 
 	buff/example_defense_boost
@@ -48,8 +48,8 @@ aura
 			m.stat_reiatsu /= 1.5
 
 	buff/example_enhanced_magicpower
-		on_calculate_damage(damage=0, damage_type = PHYSICAL)
-			if(damage_type == MAGIC)
+		on_calculate_damage(damage=0, damage_type = TYPE_PHYSICAL)
+			if(damage_type == TYPE_MAGIC)
 				return damage * 0.25 // 25% damage
 			else
 				return 0
@@ -59,7 +59,7 @@ aura
 		on_apply(mob/m)
 			..(m)
 			src.amount = m.hp*0.10 // gives 10% absorbs when applied.
-		on_before_damage(mob/m, dmg, damage_type = PHYSICAL)
+		on_before_damage(mob/m, dmg, damage_type = TYPE_PHYSICAL)
 			var/d = max(src.amount - dmg,0)
 			dmg -= src.amount
 			src.amount = d
@@ -78,6 +78,6 @@ aura
 			end_time = world.time + duration
 			while(src)
 				if(next_dam_tick <= world.time)
-					m.take_damage(1, MAGIC)
+					m.take_damage(1, TYPE_MAGIC)
 					next_dam_tick = world.time + 10
 				sleep(10/world.fps)

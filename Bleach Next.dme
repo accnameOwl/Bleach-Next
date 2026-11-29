@@ -27,7 +27,7 @@
 // END_PREFERENCES
 
 // BEGIN_INCLUDE
-#include <tafe\prettydebug\PrettyDebug.dme>
+#include "ext/debug.dm"
 #include "Bleach Next.dm"
 #include "_defines\_define.dm"
 #include "_defines\damagetype.dm"
@@ -72,7 +72,7 @@
 #include "code\core\_world init.dm"
 #include "code\core\aura.dm"
 #include "code\core\actor.dm"
-#include "code\core\client_keyboard_input.dm"
+#include "code\core\ai.dm"
 #include "code\core\combat.dm"
 #include "code\core\controller_keyboard.dm"
 #include "code\core\controller_mouse.dm"
@@ -148,6 +148,7 @@
 #include "code\spells\getsuga_tensho.dm"
 #include "code\spells\nake.dm"
 #include "code\spells\shikai.dm"
+#include "code\spells\bankai.dm"
 #include "dependencies\html\_content.dm"
 #include "interface\main_skinfile.dmf"
 #include "map\large_map_130-130-16.dmm"

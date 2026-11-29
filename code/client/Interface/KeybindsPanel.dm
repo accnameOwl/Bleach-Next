@@ -9,7 +9,7 @@ client
 
 		update_keybinds_window()
 			if(!winget(src, "keybinds", "is-visible")) return debug.error("Window is not being displayed!")
-			src << output(url_encode(json_encode(keybinds)), "keybinds.browser:setKeybinds")
+			src << output(url_encode(json_encode(keyboard.keybinds)), "keybinds.browser:setKeybinds")
 			src << output(url_encode(json_encode(verbs)), "keybinds.browser:setVerbs")
 			src << output(null, "keybinds.browser:renderAll")
 

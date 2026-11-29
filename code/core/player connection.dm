@@ -33,10 +33,12 @@ mob
 	player
 		Login()
 
+			#ifndef DEBUG
 			if(copytext(key, 1,7) == "Guest-") 				// deny guest-login
 				alert(src, "You need to be logged in on the BYOND pager to play the game.", "Not logged in")
 				Logout(NO_SAVE) // no-save
-
+			#endif
+			
 			if(is_banned(src.ckey))
 				src << Bold(Red("You are banned!"))
 				del client
@@ -44,6 +46,8 @@ mob
 			global.online_players += src
 			Tickers += src
 			hud_update()
+
+			// TODO: Create a login splash scren
 			//HTML_BrowseLogin()
 
 
@@ -53,7 +57,11 @@ mob
 			if(admin)
 				client.chat("world", "<font color=red>(GM)[src.name] has logged on!</font>")
 				#ifdef DEBUG
+
 				winset(usr, null, "browser-options=devtools,find")
+
+				// Enable debugger tool
+				debug.add_target(src.client)
 				#endif DEBUG
 			else
 				client.chat("world", "<font color=red>[src.name] has logged on!</font>")
@@ -66,7 +74,7 @@ mob
 			Tickers -= src
 			if(!no_save)
 				src.save()
-				client?.save_keybinds()
+				client?.keyboard.save()
 			..()
 
 		proc

@@ -18,11 +18,11 @@ controller/mouse
 		in_radius(pixloc/center_pos, range)
 			var/list/in_range = list()
 
-			var/vector/delta = vector()
+			var/vector/delta = vector(0,0)
 
-			for(var/atom/movable/a in orange(ceil(radius/32)))
-				if(m.z != loc.z)
-					continue
+			for(var/atom/movable/a in orange(ceil(range/32)))
+
+				// ? No need to check z level, as orange() only cares of the same z level
 				
 				var/found_pos = bound_pixloc(a,a.dir)
 				if(!found_pos)
@@ -30,7 +30,7 @@ controller/mouse
 				
 				delta = found_pos - center_pos
 				if((range<= delta.size))
-					l += a
+					in_range += a
 				else
 					continue
 			

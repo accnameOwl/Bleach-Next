@@ -14,7 +14,7 @@ client
 controller/keyboard
 
 	var
-		alist/invalid_keys = alist(
+		static/list/invalid_keys = list(
 			"F1",
 			"F2",
 			"Home",
@@ -69,9 +69,10 @@ controller/keyboard
 			
 		// returns a callback-value as string, specified on [key]
 		key_callback(key)
-			var/callback
-			for(var/category in (keybinds - alist("movement")))
-				callback = keybindS[category]?[key]
+			var/callback = ""
+			var/alist/available_categories = (keybinds - invalid_keys)
+			for(var/category in (keybinds))
+				callback = keybinds[category][key]
 				if(callback)
 					return callback
 		
@@ -80,12 +81,19 @@ controller/keyboard
 				return
 			
 			if(!keybinds[category])
-				keybinds[cat] = alist()
+				keybinds[category] = alist()
 
 			keybinds += alist(category=alist(key=callback))
 		
-|		is_movement_key(key)
+		is_movement_key(key)
 			return (key in keybinds["movement"])
+
+		is_invalid_key(key)
+			return (key in invalid_keys)
+
+		call_keyboard_input(client/c, key)
+			var/callback = key_callback(key)
+			call(c.mob, callback)()
 
 	
 	var
@@ -98,9 +106,12 @@ controller/keyboard
 		//		key: Key pressed
 		//		state: 1 pressed, 0 released
 		pressed(client/c, key="")
+			if(is_invalid_key(key))
+				return
+				
 			if(is_movement_key(key)) 
 			
-				var/input_dir = keybinds["movement"][key])
+				var/input_dir = keybinds["movement"][key]
 				if(input_dir)
 					c.move_dir |= input_dir
 					c.move_vector = dir2vec(c.move_dir)
@@ -110,9 +121,9 @@ controller/keyboard
 		
 		released(client/c, key="")
 			if(is_movement_key(key)) 
-				var/input_dir = keybinds["movement"][key])
+				var/input_dir = keybinds["movement"][key]
 				if(input_dir)
-						c.move_dir &= ~input_dir
-						c.move_vector &= ~input_dir
+					c.move_dir &= ~input_dir
+					c.move_vector = dir2vec(c.move_dir)
 			else
 				active_keys -= key

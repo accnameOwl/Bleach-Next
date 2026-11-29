@@ -44,11 +44,11 @@ CLOTHING(suit_admin_hat,'suit_admin_hat.dmi',"Admin Hat","suit_admin_hat")
 
 item/equipment
 	captain_cloak
-		icon = 'suit_captain.dmi'
+		icon = 'suit_captain_black.dmi'
 		name = "Shinigami Haori"
 		id = "clothing_captain_black"
 
-		gain_stats = list(
+		grant_stats = list(
 			"max_hp" = 25000,
 			"hp" = 25000,
 			"mana"= 17500,

@@ -330,6 +330,10 @@ mob/developer
 			src.density = !density
 			src.godmode = !godmode
 
+
+		/*
+		// Fucked up by not backing up the debug lib.
+		// apparently can't download as zip from byond page.
 		ShowDebugWindow()
 			set hidden = 1
 			debug?.open_window(client)
@@ -345,6 +349,9 @@ mob/developer
 			debug.end_profiler()
 			client.is_profiling = FALSE
 			client.next_profile_refresh = -1#INF
+
+		*/
+
 
 		Delete(atom/o in world)
 			set category = "Admin"

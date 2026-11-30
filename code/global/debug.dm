@@ -23,18 +23,18 @@ debugger
 		add_target(client/c)
 			if(c)
 				targets+=c
-
+		#define NL "<br>"
 		info(msg="")
-			messages["info"] += Bold(Cyan("INFO: ")) + White(msg)
+			messages["info"] += Bold(Cyan("INFO: ")) + White(msg) + NL
 
 		warn(msg="")
-			messages["warn"] += Bold(Yellow("WARN: ")) + White(msg)
+			messages["warn"] += Bold(Yellow("WARN: ")) + White(msg) + NL
 
 		error(msg="")
-			messages["error"] += Bold(Red("ERROR: ")) + White(msg)
+			messages["error"] += Bold(Red("ERROR: ")) + White(msg) + NL
 
 		critical(msg="")
-			messages["critical"] += Bold(Red("CRITICAL: ")) + Yellow(msg)
+			messages["critical"] += Bold(Red("CRITICAL: ")) + Yellow(msg) + NL
 		
 		Log()
 			if(!targets.len)	
@@ -45,7 +45,7 @@ debugger
 				if(!length(v))
 					continue
 
-				out_msg += v + "<br>"
+				out_msg += v
 
 			targets << output(url_encode(out_msg), "main.chat:addMessages")
 

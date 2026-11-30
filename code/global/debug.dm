@@ -25,19 +25,19 @@ debugger
 				targets+=c
 		#define NL "<br>"
 		info(msg="")
-			messages["info"] += Bold(Cyan("INFO: ")) + White(msg) + NL
+			messages["info"] += Bold(Cyan("INFO: ") + White(msg)) + NL
 
 		warn(msg="")
-			messages["warn"] += Bold(Yellow("WARN: ")) + White(msg) + NL
+			messages["warn"] += Bold(Yellow("WARN: ") + White(msg)) + NL
 
 		error(msg="")
-			messages["error"] += Bold(Red("ERROR: ")) + White(msg) + NL
+			messages["error"] += Bold(Red("ERROR: ") + White(msg)) + NL
 
 		critical(msg="")
-			messages["critical"] += Bold(Red("CRITICAL: ")) + Yellow(msg) + NL
+			messages["critical"] += Bold(Red("CRITICAL: ") + Yellow(msg)) + NL
 
 		exception(exception/e)
-			messages["exception"] += Bold(Red("EXCEPTION: ")) + Cyan("[e.name] : [e.file].[e.line]<br><t>Desk: <br><t>[e.desk]") + NL
+			messages["exception"] += Bold(Red("EXCEPTION: ") + Cyan("[e.name] : [e.file].[e.line]<br><t>Desk: <br><t>[e.desk]")) + NL
 		
 		Log()
 			if(!targets.len)	

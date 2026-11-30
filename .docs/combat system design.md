@@ -12,7 +12,7 @@
                 │ - Not self        │
                 │ - Target is mob   │
                 │ - Target not      │
-                │   invincible     │
+                │   invincible      │
                 └────────┬──────────┘
                          │
                 ┌────────┴─────────┐
@@ -51,13 +51,13 @@
               │ Return      │        │ chance         │
               └─────────────┘        └───────┬────────┘
                                             │
-                                 ┌──────────┴─────────┐
-                                 │                    │
-                               BLOCK               NO BLOCK
-                                 │                    │
-                                 ▼                    │
+                                 ┌──────────┴──────────┐
+                                 │                     │
+                               BLOCK                NO BLOCK
+                                 │                     │
+                                 ▼                     │
                          ┌──────────────────┐          │
-                         │ Reduce damage     │          │
+                         │ Reduce damage    │          │
                          │ Physical: × 0.5  │          │
                          │ Magic: × 0.75    │          │
                          └────────┬─────────┘          │
@@ -133,9 +133,9 @@
                 ▼                 ▼
          ┌────────────┐   ┌──────────────────┐
          │ Continue   │   │ Set HP = 0       │
-         │ gameplay   │   │ Mark dead         │
-         └────────────┘   │ Move to null loc  │
-                          │ Leave combat       │
+         │ gameplay   │   │ Mark dead        │
+         └────────────┘   │ Move to null loc │
+                          │ Leave combat     │
                           └────────┬─────────┘
                                    │
                                    ▼

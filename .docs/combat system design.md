@@ -1,5 +1,5 @@
 # Flowchart
-## Main Combat
+## Damage flowchart
 ```
                  ┌──────────────────┐
                  │   ATTACK / HIT   │
@@ -115,7 +115,7 @@
                                                └─────────────────┘
 ```
 
-## Death and Respawn
+## Death and Respawn flowchart
 ```
                ┌─────────────────────┐
                │    DEATH CHECK      │

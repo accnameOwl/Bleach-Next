@@ -39,21 +39,22 @@ Bleach-NeXt/
 ├── assets/         	# Images, Icons, sound, ...
 ├── code/
 │   ├── client/         # Client-side input and click handling
-│   ├── core/         	# Client-side input and click handling
+│   ├── core/         	# Core system designs
+│   ├── global/         # Global singletons
 │   ├── mob/           	# Mob types and behavior
 │   ├── obj/          	# Equipment and items
 │   ├── spells/         # Abilities and interactions
-│   ├── world/         	# Abilities and interactions
+│   ├── world/         	# World runtime related
 ├── config/				# runtime, client-side directory for client configs.
 ├── dependencies/		# JSON, Javascript, HTML templates, ...
 ├── interface/			# DMF interface files
-├── log/				# output dir for runtime logging
-├── map/               	# Map files (.dmm)
+├── log/				   # output dir for runtime logging
+├── map/             # Map files (.dmm)
 ├── saves/				# Runtime server-side directory for savefiles
 ├── unit test/			# AI generated Unit testing for testing new implementations
-├── bleachnext.ico		# Application icon
+├── bleachnext.ico	# Application icon
 ├── Bleach Next.dm		
-├── Bleach Next.dme     # Main environment file
+├── Bleach Next.dme  # Environment/build file
 └── README.md
 ```
 

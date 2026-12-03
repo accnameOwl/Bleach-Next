@@ -8,7 +8,7 @@ atom
 	var
 		json_id = ""
 
-mob/proc
-	get_vars_from_json(list/data)
-		for(var/d in data)
-			vars[d] = data[d]
+	proc
+		get_vars_from_json(list/data)
+			for(var/d in data)
+				vars[d] = data[d]

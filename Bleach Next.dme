@@ -27,6 +27,7 @@
 // END_PREFERENCES
 
 // BEGIN_INCLUDE
+#include "code\global\auctionhouse.dm"
 #include "code\global\debug.dm"
 #include "code\global\f_damage.dm"
 #include "code\global\json.dm"

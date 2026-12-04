@@ -21,6 +21,8 @@ world
 		log_message += "Loaded bans: [load_banlist_from_sav() ? "OK" : "Error"]<br>"
 		log_message += "Loaded leaderboard: [load_leaderboard_from_sav() ? "OK" : "Error"]<br>"
 		log_message += "Loaded admins: [load_admins_from_sav() ? "OK" : "Error"]<br>"
+		log_message += "Loaded auction house: [auctioneer.load() ? "OK" : "Error"]<br>"
+		Tickers += auctioneer
 
 
 		///////////////////////////////////////
@@ -37,6 +39,7 @@ world
 		save_admins_to_sav()
 		save_banlist_to_sav()
 		save_squads_list()
+		auctioneer.save_and_close()
 
 		#ifdef DEBUG
 		text2file(log_level_exp_req, "log/level requirements.txt")

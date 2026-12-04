@@ -69,6 +69,9 @@ mob
 			src.get_verbs()
 			client.init_chat()
 
+			// pay out auction cash/items received while offline
+			auctioneer.on_login(src)
+
 		Logout(no_save = 0)
 			online_players -= src
 			Tickers -= src

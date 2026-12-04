@@ -12,6 +12,7 @@ mob
 			var/error = s.validate(src, target)
 			if(error)
 				client?.chat("log", error)
+				return CLICK_HANDLED
 
 			s.cast(src, target)
 			if(!s.keep_armed)

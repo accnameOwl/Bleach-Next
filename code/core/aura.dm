@@ -78,6 +78,6 @@ aura
 			end_time = world.time + duration
 			while(src)
 				if(next_dam_tick <= world.time)
-					m.take_damage(1, TYPE_MAGIC)
+					m.take_damage(null, 1, TYPE_MAGIC)
 					next_dam_tick = world.time + 10
 				sleep(10/world.fps)

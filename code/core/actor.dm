@@ -14,7 +14,7 @@ atom/movable
 			a.on_crossed(src)
 	Uncrossed(atom/movable/a)
 		..(a)
-		a.on_crossed(src)
+		on_uncrossed(a)
 
 actor
 

@@ -151,7 +151,7 @@ mob/proc
 		damage_amount = max(damage_amount - stat_defense, 1)
 		damage_amount -= damage_amount * stat_absolute_defense()
 
-		var/is_crit = prob(attacker.stat_crit_chance)
+		var/is_crit = attacker ? prob(attacker.stat_crit_chance) : FALSE
 		world.log << (damage_amount = round(damage_amount))
 
 		// 5. Application
@@ -163,7 +163,7 @@ mob/proc
 		////GetEventManager().raise_event("receive_damage", list(src, attacker, damage_amount, damage_type))
 
 		if(src.death_check())
-			if(istype(src, /mob/monster))
+			if(attacker && istype(src, /mob/monster))
 				src:reward(attacker)
 
 		return damage_amount

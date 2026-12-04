@@ -37,7 +37,7 @@ debugger
 			messages["critical"] += Bold(Red("CRITICAL: ") + Yellow(msg)) + NL
 
 		exception(exception/e)
-			messages["exception"] += Bold(Red("EXCEPTION: ") + Cyan("[e.name] : [e.file].[e.line]<br><t>Desk: <br><t>[e.desk]")) + NL
+			messages["exception"] += Bold(Red("EXCEPTION: ") + Cyan("[e.name] : [e.file].[e.line]<br><t>Desc: <br><t>[e.desc]")) + NL
 		
 		Log()
 			if(!targets.len)	

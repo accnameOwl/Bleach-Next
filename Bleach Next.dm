@@ -29,7 +29,6 @@ world
 	#endif
 	version = TEST_BUILD
 	hub = "Tafe.BleachNext"
-	hub_password = "wSJjrtCAv4ssDvKj"
 
 // Make objects move 8 pixels per tick when walking
 

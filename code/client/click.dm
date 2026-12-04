@@ -43,7 +43,7 @@ mob
 				active_spell = null
 				return CLICK_HANDLED
 
-			if(active_spell & params["left"])
+			if(active_spell && params["left"])
 				return try_cast(active_spell, target)
 
 			if(params["left"])

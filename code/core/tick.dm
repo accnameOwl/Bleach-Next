@@ -26,7 +26,7 @@ mob
 		// ! This happens FIRST ( or last?? )
 		client?.Tick()
 
-		if(combat_timestamp >= world.time + time_to_outofcombat)
+		if(in_combat && world.time >= combat_timestamp + time_to_outofcombat)
 			leave_combat()
 		
 

@@ -74,6 +74,7 @@ auction_item
 
 		is_expired()
 			return world.realtime >= expires_at
+		
 
 
 config
@@ -117,7 +118,7 @@ auctioneer
 		list/cancelled_items = list()
 
 	Tick()
-		update()
+		async update()
 
 	proc
 

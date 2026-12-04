@@ -166,6 +166,9 @@ client
 							c.pending_messages += Bold(Turquoise(get_prefix(channel) + msg)) + newline
 				if("log")
 					src.pending_messages += Bold(Red(msg)) + newline
+				
+				if("auction")
+					src.pending_messages += Italic(Lightgrey(msg)) + newline
 
 				// # NPC Dialogue.
 				// ! REDUNDANT! Using "proc/npc_dialogue" for maptext object text(I THINK)

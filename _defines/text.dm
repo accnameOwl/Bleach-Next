@@ -19,6 +19,7 @@ proc
 	Cyan(t) 	return "<font color=#00ffff>[t]</font>"
 	Turquoise(t) return "<font color=#00ced1>[t]</font>"
 	Grey(t) 	return "<font color=#d3d3d3>[t]</font>"
+	Lightgrey(t) return "<font color=#D3D3D3>[t]</font>"
 	Silver(t) 	return "<font color=#c0c0c0>[t]</font>"
 	Yellow(t) 	return "<font color=#ffff33>[t]</font>"
 	Gold(t) 	return "<font color=#e3ae01>[t]</font>"

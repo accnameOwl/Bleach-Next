@@ -69,6 +69,8 @@ proc/generate_id() as text
 
 #define qassert(val)	ASSERT(val)
 
+#define async spawn(-1)
+
 proc/ChangeIconColor(atom/object, icon/i, color)
 	// ChangeIconColor(object, 'icon.dmi')
 	if(i)

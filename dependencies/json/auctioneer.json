@@ -1,0 +1,8 @@
+{
+	"config": {
+		"update_interval": 20,
+		"chunk_size": 20,
+		"default_duration": 864000,
+		"max_duration": 2592000
+	}
+}

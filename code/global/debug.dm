@@ -1,6 +1,12 @@
 var/debugger/debug = new
 
 debugger
+	var/const
+		ERR_NULL = null
+		ERR_FALSE = FALSE
+		// ? maybe elaborate more error types
+		// 	o I don't think it requires datums for errorhandling though.
+		//    runtime errors are sufficient enough, except code readability.
 
 	var/alist/messages = alist()
 	var/list/targets = list()
@@ -51,7 +57,12 @@ debugger
 				out_msg += v
 
 			targets << output(url_encode(out_msg), "main.chat:addMessages")
+		
+		wError(msg)
+			world.log << "<b>ERROR:</b> <font color=Red>[msg]</font>"
 
+		wException(exception/e)
+			world.Error(e)
 		#else
 		add_target(client/c)
 		info(msg="") 
@@ -59,5 +70,6 @@ debugger
 		error(msg="") 
 		critical(msg="") 
 		Log()
+		wError(msg)
 
 		#endif

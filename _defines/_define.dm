@@ -97,12 +97,22 @@ proc/BinaryInsertionSort(list/L, property)
 			L.Insert(first, L[i])
 			L.Cut(i+1, i+2) // Insert increments, which needs to be removed
 
-proc/dir2vec(Dir)
-	return vector(
-		(!!(Dir & EAST)) - (!!(Dir & WEST)),
-		(!!(Dir & NORTH)) - (!!(Dir & SOUTH))
-	)
+// ! List is ordered based on bits
+var/static/__dir_vectors[] = list(
+	vector(0,1), 				// NORTH
+	vector(0,-1), 				// SOUTH
+	vector(0,0), 				// NORTH&SOUTH
+	vector(1,0), 				// EAST
+	vector(1,1).Normalize(), 	// NORTHEAST
+	vector(1,-1).Normalize(),	// SOUTHEAST
+	vector(0,0), 				// EAST&WEST
+	vector(-1,0),				// WEST
+	vector(-1,1).Normalize(), 	// NORTHWEST
+	vector(-1,-1).Normalize() 	// SOUTHWEST
+)
+#define dir2vec(Dir, Vel) { (::__dir_vectors[Dir] * Vel) }
 
+proc
 	atan2(vector/v)
 		if(v.x == 0)
 			if(v.y > 0)

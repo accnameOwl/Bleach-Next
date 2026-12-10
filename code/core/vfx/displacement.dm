@@ -1,3 +1,11 @@
+/**
+* How to use:
+
+mob/player/verb/spawn_vfx()
+	new /vfx/displacement/shockwave/ripple(loc)
+
+*/
+
 #define DISPLACEMENT_PLANE 50
 #define	DISPLACEMENT_RENDER_TARGET "*displacement_plane"
 #define DISPLACEMENT_RENDER_TARGET_DEBUG "*displacement_plane_debug"

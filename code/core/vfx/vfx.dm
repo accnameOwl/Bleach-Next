@@ -43,5 +43,4 @@ atom/movable/proc
 mob/player/verb/spawn_vfx()
 	new /vfx/displacement/shockwave/ripple(loc)
 
-
 */

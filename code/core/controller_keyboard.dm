@@ -114,7 +114,7 @@ controller/keyboard
 				var/input_dir = keybinds["movement"][key]
 				if(input_dir)
 					c.move_dir |= input_dir
-					c.move_vector = dir2vec(c.move_dir)
+					c.move_vector = dir2vec(c.move_dir, 1)
 			else
 				active_keys += key
 				call_keyboard_input(c, key)
@@ -124,6 +124,6 @@ controller/keyboard
 				var/input_dir = keybinds["movement"][key]
 				if(input_dir)
 					c.move_dir &= ~input_dir
-					c.move_vector = dir2vec(c.move_dir)
+					c.move_vector = dir2vec(c.move_dir, 1)
 			else
 				active_keys -= key

@@ -10,7 +10,7 @@
 */
 vfx/displacement/haze
 	name = "heat haze"
-	icon = 'icons/vfx/shockwave_soft.dmi'
+	icon = 'shockwave_soft.dmi'
 	icon_state = "shockwave_soft"
 	map_size = 128
 

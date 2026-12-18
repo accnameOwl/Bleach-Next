@@ -110,7 +110,8 @@ var/static/__dir_vectors[] = list(
 	vector(-1,1).Normalize(), 	// NORTHWEST
 	vector(-1,-1).Normalize() 	// SOUTHWEST
 )
-#define dir2vec(Dir, Vel) { (::__dir_vectors[Dir] * Vel) }
+// Dir 0 (no direction) has no entry in the list, so it maps to a zero vector.
+#define dir2vec(Dir, Vel) ((Dir) ? (::__dir_vectors[Dir] * (Vel)) : vector(0,0))
 
 proc
 	atan2(vector/v)

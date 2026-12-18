@@ -5,7 +5,6 @@ atom
 mob
 	var
 		spell/active_spell = null
-		alist/spell_cooldowns = alist()
 
 	proc
 		try_cast(spell/s, atom/target)
@@ -20,13 +19,86 @@ mob
 
 			return CLICK_HANDLED
 
-
+		// Cooldowns are tracked in `spell_cd` (mob.dm), keyed by spell type.
+		// returns TRUE while the spell type is still cooling down.
 		spell_cooldown(st)
-			var/t = spell_cooldowns && spell_cooldowns[st]
-			return t >= world.time
+			var/t = spell_cd && spell_cd[st]
+			return t && t > world.time
 
 		spell_cooldown_update(st, dur)
-			spell_cooldowns[st] = world.time+dur
+			spell_cd[st] = world.time+dur
+
+		/**
+		 * Checks cooldown and reishi(mana) for a spell type, and pays for it.
+		 * Reads `cost` and `cooldown` from the spell type, so no instance is needed.
+		 * returns TRUE if the spell may be cast.
+		 */
+		start_cast(spell_type)
+			var/spell/S = spell_type
+			if(is_dead)
+				return FALSE
+			if(spell_cooldown(spell_type))
+				client?.chat("log", "[initial(S.name)] is not ready.")
+				return FALSE
+			var/cost = initial(S.cost)
+			if(mana < cost)
+				client?.chat("log", "Not enough reishi to cast [initial(S.name)].")
+				return FALSE
+
+			mana -= cost
+			client?.dirty_stat("mana")
+			spell_cooldown_update(spell_type, initial(S.cooldown))
+			return TRUE
+
+		/**
+		 * Where a spell of `spell_type` spawns: centered just in front of the caster's bounds.
+		 * Assumes the spell's bound_x/bound_y are 0.
+		 */
+		spell_spawn_pixloc(spell_type, Dir = dir)
+			var/spell/S = spell_type
+			var/w = initial(S.bound_width)
+			var/h = initial(S.bound_height)
+			var/vector/v = dir2vec(Dir, 1)
+			return pixloc(bound_pixloc(src, Dir), vector(-w/2 + v.x*w/2, -h/2 + v.y*h/2))
+
+		// Pays for and fires a projectile spell in `Dir`. returns the spell, or null.
+		cast_projectile(spell_type, Dir = dir)
+			if(!start_cast(spell_type))
+				return null
+			var/spell/s = new spell_type(spell_spawn_pixloc(spell_type, Dir), Dir, src)
+			s.rotate_towards(Dir)
+			s.movement_loop()
+			return s
+
+		// Closest mob that spells can hit, within `range` pixels of src's bounds.
+		closest_spell_target(range)
+			var/mob/closest
+			var/closest_dist = 1#INF
+			var/pixloc/center = bound_pixloc(src, 0)
+			for(var/mob/m in obounds(src, range))
+				if(!spell_can_target(m))
+					continue
+				var/vector/delta = bound_pixloc(m, 0) - center
+				if(delta.size < closest_dist)
+					closest_dist = delta.size
+					closest = m
+			return closest
+
+		// Whether src may be hit by spells cast by `caster`.
+		spell_can_target(mob/m, mob/caster = src)
+			if(!m || m == caster)
+				return FALSE
+			if(istype(m, /spell) || istype(m, /actor))
+				return FALSE
+			if(m.is_dead || m.spell_immune || IMMUNE_TO_DAMAGE(m))
+				return FALSE
+			return TRUE
+
+		// Pushes src `dist` pixels in `Dir`. Works on stunned mobs too.
+		knockback(Dir, dist)
+			if(!Dir || !dist)
+				return
+			force_step(Dir, dist)
 
 spell/var/const
 	DESTROY_ON_BUMP
@@ -36,6 +108,7 @@ spell/var/const
 spell
 	parent_type = /mob
 	layer = MOB_LAYER
+	density = 0 // hits are found with obounds() in check_hits(), so spells never block or get blocked.
 	bound_width = 32
 	bound_height = 32
 	var
@@ -45,15 +118,23 @@ spell
 		start_time
 		end_time = 0
 
+		cost = 0 // reishi(mana) per cast. Use the SPELL_MANA_* defines.
 		cooldown = 0
 		range = 0
 		keep_armed = FALSE // if a spell is kept in hand to be cast.
+
+		pierce = FALSE // passes through mobs and obstacles instead of stopping at the first one.
+		obstacle_inset = 8 // pixels trimmed off each side when checking for walls, so grazing one doesn't count.
+		collides = TRUE // FALSE: never looks for hits (stationary or scripted spells).
+		moves = TRUE // FALSE: stays where it was spawned.
 
 		list/valid_target_types = list(/mob, /obj, /turf)
 		list/blocked_target_types = list(/spell, /item, /obj/hud)
 
 
 		mob/owner
+		pixloc/origin // where the spell was spawned.
+		tmp/list/hit_mobs // mobs already hit, so piercing spells hit each one once.
 
 		move_flags = 0
 
@@ -61,47 +142,43 @@ spell
 		damage
 
 		//default is scaled off of physical damage.
-		alist/damage_multiplier = alist(PHYSICAL=1, MAGIC=0)
+		alist/damage_multiplier = alist((TYPE_PHYSICAL)=1, (TYPE_MAGIC)=0)
 
 	New(pixloc/loc, Dir, mob/caster, time=world.time)
 		. = ..()
 		src.pixloc = loc
+		src.origin = src.pixloc
 		src.owner = caster
+		src.hit_mobs = list()
 		dir = Dir
 
 		end_time = (start_time=time)+duration
 
-		set_damage(caster.damage_summary())
+		if(caster)
+			set_damage(caster.damage_summary())
 
 	Tick()
 		if(expired())
+			on_expire()
 			Destroy()
+			return
 
-		if(dir)
+		if(moves && dir && can_step())
 			if(src.Step())
 				on_move()
 				if(move_flags & TRAIL)
 					trail()
-
-	on_crossed(atom/movable/obstacle)
-		if(ismob(obstacle))
-			if(obstacle == owner)
-				return 1
-			var/mob/m = obstacle
-			var/successful = m.take_damage(src.owner, damage, damage_type)
-			if(!successful)
-				if(m.client)
-					m?.client.chat("log", "You parried [owner.name]'s [src.name]")
-				owner.client.chat("log", "[m.name] parried [src.name]")
 			else
-				if(m.client)
-					m?.client.chat("log", "[owner.name] hit you for [damage]")
-				owner.client.chat("log", "[src] hit [m.name] for [damage]")
+				on_obstacle(null) // blocked, e.g. by the map edge
 
-			Destroy()
+		if(collides)
+			check_hits()
 
-		else
-			return
+	// A mob walked into the spell.
+	on_crossed(atom/movable/obstacle)
+		if(collides && ismob(obstacle) && can_hit(obstacle))
+			hit_mobs += obstacle
+			on_hit(obstacle)
 
 	proc
 		type_ok(target_type)
@@ -116,7 +193,7 @@ spell
 				return "Nothing there."
 			if(!type_ok(target.type))
 				return "You can't target that with  [name]."
-			if(world.time < caster.spell_cooldown(type))
+			if(caster.spell_cooldown(type))
 				return "[src.name] no ready"
 			if(get_dist(caster,target) > range)
 				return "Not in range"
@@ -127,14 +204,16 @@ spell
 			return
 
 		rotate_towards(Dir = dir)
-			var/vector/spawn_direction = dir2vec(Dir)
+			var/vector/spawn_direction = dir2vec(Dir, 1)
 			if(spawn_direction.x||spawn_direction.y)
 				transform = matrix(atan2(spawn_direction), MATRIX_ROTATE)
 
 		Destroy()
+			on_destroy()
 			if(src in Tickers)
 				Tickers -= src
 			owner = null
+			hit_mobs = null
 			auras = null
 			Del()
 
@@ -147,18 +226,63 @@ spell
 		/**
 		 * the arguments has to be calculated before passed as arg. Either one could be 0-1#INF, multiplied by damage_multiplier
 		 *
-		 * @param /list("attack" = 0, "reitsu" = 0)
+		 * @param alist((TYPE_PHYSICAL)=0, (TYPE_MAGIC)=0), as returned by mob.damage_summary()
 		 */
 		set_damage(alist/dam = null)
 			if(isnull(dam))
 				world.log << EXCEPTION("Couldn't find content inside dam")
 				return
 			else
-				damage = (dam["PHYSICAL"] * damage_multiplier["PHYSICAL"]) + (dam["MAGIC"] * damage_multiplier["MAGIC"])
+				damage = (dam[TYPE_PHYSICAL] * damage_multiplier[TYPE_PHYSICAL]) + (dam[TYPE_MAGIC] * damage_multiplier[TYPE_MAGIC])
 
 		movement_loop()
 
 			Tickers += src
+
+		// Looks for mobs overlapping the spell, then for obstacles overlapping its core.
+		check_hits()
+			for(var/mob/m in obounds(src))
+				if(can_hit(m))
+					hit_mobs += m
+					on_hit(m)
+			if(pierce)
+				return
+			var/i = obstacle_inset
+			for(var/atom/a in obounds(src, i, i, -2*i, -2*i))
+				if(a.density && !ismob(a))
+					on_obstacle(a)
+
+		can_hit(mob/m)
+			if(m in hit_mobs)
+				return FALSE
+			return owner ? owner.spell_can_target(m) : (m && !istype(m, /spell))
+
+		/**
+		 * Deals the spell's damage to `m`, and logs it to both sides.
+		 * returns the damage dealt, 0 if parried.
+		 */
+		deal_damage(mob/m)
+			var/dealt = m.take_damage(owner, damage, damage_type)
+			if(!dealt)
+				m.client?.chat("log", "You parried [owner?.name]'s [src.name]")
+				owner?.client?.chat("log", "[m.name] parried [src.name]")
+			else
+				m.client?.chat("log", "[owner?.name] hit you for [dealt]")
+				owner?.client?.chat("log", "[src] hit [m.name] for [dealt]")
+			return dealt
+
+		// hooks
+		on_hit(mob/m)
+			deal_damage(m)
+			if(!pierce)
+				Destroy()
+
+		on_obstacle(atom/a)
+			if(!pierce)
+				Destroy()
+
+		on_expire()
+		on_destroy()
 
 		on_move()
 		// move_flag calls
@@ -167,6 +291,17 @@ spell
 
 
 		calc_pixloc_from_bounds(pixloc/pl)
+
+
+// Fades `a` out over `time`, then removes it from the map.
+// A global proc on purpose: a spawn() inside a deleted spell's proc would be killed with it.
+proc/fade_and_remove(atom/movable/a, time = 3)
+	set waitfor = FALSE
+	if(!a)
+		return
+	animate(a, alpha = 0, time = time)
+	sleep(time)
+	a.loc = null
 
 
 // ! Wide projectiles
@@ -192,7 +327,7 @@ spell/wide_projectile
 
 	rotate_towards(Dir)
 
-		var/vector/vDir = dir2vec(Dir)
+		var/vector/vDir = dir2vec(Dir, 1)
 		var/matrix/m = matrix(atan2(vDir), MATRIX_ROTATE)
 		if(Dir & (EAST|WEST))
 			m.Translate(-32,32)

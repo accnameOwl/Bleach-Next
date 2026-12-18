@@ -13,9 +13,9 @@ mob
 			combat_state = 0
 			mob/target = null
 			respawn_loc = ""
+			list/spell_cd = list() // spell type = world.time it is ready again. tmp: world.time restarts on reboot.
 		list
 			spell_mastery = list()
-			spell_cd = list()
 
 
 		level = 0

@@ -222,15 +222,33 @@ mob/proc
 
 
 	// auras
-	apply_aura(aura_type)
+	// `duration`: optional override of the aura type's duration, in deciseconds.
+	// returns the new aura.
+	apply_aura(aura_type, duration = null)
 		var/aura/new_aura = new aura_type(src)
+		if(!isnull(duration))
+			new_aura.duration = duration
 		src.auras += new_aura
 		new_aura.on_apply(src)
+		expire_aura_later(new_aura)
+		return new_aura
 
 	remove_aura(aura/aura)
+		if(!aura || !(aura in src.auras))
+			return
 		src.auras -= aura
-		src.auras -= aura
-		aura = null
+		aura.on_remove(src)
+
+	// Removes a timed aura once its end_time passes.
+	// Auras whose on_apply() didn't set an end_time (e.g. item auras) stay until removed.
+	expire_aura_later(aura/a)
+		set waitfor = FALSE
+		if(!a || a.end_time <= world.time)
+			return // untimed: end_time was never set
+		while((a in src.auras) && a.end_time > world.time)
+			sleep(a.end_time - world.time)
+		if(a && (a in src.auras))
+			remove_aura(a)
 
 	get_aura_by_type(aura_type, list/aura_list = auras) as /aura
 							//	aura_list is intended if you want to fetch very specific buffs.

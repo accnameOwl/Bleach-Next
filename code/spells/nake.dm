@@ -1,10 +1,10 @@
 spell/wide_projectile/nake
 	name = "Nake"
-	icon = 'nake.dmi'
+	icon = 'nake_96x32.dmi'
 	id = "spell_nake"
 
 	duration = SECOND(10)
-	damage_multiplier = alist(TYPE_PHYSICAL=0.5, TYPE_MAGIC=1.2)
+	damage_multiplier = alist((TYPE_PHYSICAL)=0.5, (TYPE_MAGIC)=1.2)
 	damage_type = TYPE_MAGIC
 
 	step_speed = 30

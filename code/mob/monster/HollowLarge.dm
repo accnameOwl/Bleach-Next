@@ -1,7 +1,7 @@
 mob/monster
 	// @Large Hollow
 	LargeHollow
-		icon = 'largehollow.dmi'
+		icon = 'strong-hollow_96x64.dmi'
 		race = "Hollow"
 		json_id = "large_hollow"
 

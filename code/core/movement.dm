@@ -31,7 +31,28 @@ atom/movable
 
 		prevent_movement = FALSE
 
+		// Stuns: a counter, so overlapping stuns each lift only their own share.
+		// Added and removed by /aura/debuff/stun.
+		tmp/stun_count = 0
+		tmp/forced_move = 0
+
+	// Blocks every kind of movement (player input, AI step()/walk()) while stunned.
+	// Moves made through force_step() (e.g. knockback) still go through.
+	Move()
+		if(stun_count && !forced_move)
+			return 0
+		return ..()
+
 	proc
+
+		is_stunned()
+			return stun_count > 0
+
+		// step() that ignores stuns.
+		force_step(Dir, Dist)
+			forced_move++
+			. = step(src, Dir, Dist)
+			forced_move--
 
 		Glide(Dir=src.dir, Dist=step_speed||step_size||world.icon_size, Delay=src.step_delay)
 			if(!isnum(Dir))

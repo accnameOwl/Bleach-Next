@@ -7,8 +7,6 @@ DIR: _defines assets assets\icons assets\icons\effects assets\icons\items assets
 AUTO_FILE_DIR: ON
 MAP_ICON_TYPE: 0
 LAST_COMPILE_VERSION: 516.1688
-WINDOW: assets\icons\spell\icicle.dmi
-FILE: assets\icons\spell\icicle.dmi
 MAP_INSTANCE_MODE: copy
 */
 // END_INTERNALS

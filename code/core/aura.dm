@@ -81,3 +81,17 @@ aura
 					m.take_damage(null, 1, TYPE_MAGIC)
 					next_dam_tick = world.time + 10
 				sleep(10/world.fps)
+
+
+	// General stun: the mob can't move while it lasts (see Move() in movement.dm).
+	// 3s by default; pass a duration to mob.apply_aura() for other lengths.
+	debuff/stun
+		name = "Stunned"
+		is_debuff = TRUE
+		duration = AURA_DURATION_STUN
+
+		on_apply(mob/m)
+			..(m)
+			m.stun_count++
+		on_remove(mob/m)
+			m.stun_count = max(0, m.stun_count - 1)

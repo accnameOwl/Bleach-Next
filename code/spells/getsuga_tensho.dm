@@ -1,13 +1,7 @@
 spell/wide_projectile/getsuga_tensho
-	name = "Getsuga Tensho"
 	icon = 'getsugatensho_96x32.dmi'
 	id = "spell_getsuga"
 
-	duration = SECOND(10)
-	damage_multiplier = alist((TYPE_PHYSICAL)=1.5, (TYPE_MAGIC)=0)
-	damage_type = TYPE_PHYSICAL
-
-	step_speed = 36
 
 // TODO: COmbine both bankai and shikai abilities within same verb, with a "in_bankai" switch.
 mob/castable/verb/GetsugaTensho()
@@ -24,15 +18,9 @@ mob/castable/verb/GetsugaTensho()
 		spell_cooldown_update(g.type, g.cooldown)
 
 spell/wide_projectile/getsuga_tensho_black
-	name = "Getsuga Tensho"
 	icon = 'getsugatensho_black_96x32.dmi'
-	id = "spell_getsuga"
+	id = "spell_getsuga_black"
 
-	duration = SECOND(10)
-	damage_multiplier = alist((TYPE_PHYSICAL)=1.5, (TYPE_MAGIC)=0)
-	damage_type = TYPE_PHYSICAL
-
-	step_speed = 36
 
 mob/castable/verb/GetsugaTenshoBlack()
 	set category = "Attacks"

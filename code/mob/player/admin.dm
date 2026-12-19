@@ -369,7 +369,8 @@ mob/developer
 
 		Inspect(mob/m in world)
 			set category = "Admin"
-			src << "[json_encode(global.json_data_monsters[m.json_id])]\n"
+			var/json/template/data = monster_table.get(m.json_id)
+			src << "[data ? data.Serialize() : "no monster data"]\n"
 			src << Bold(Red("[m.name]"))
 			src << Bold(Red("Level: [m.level]"))
 			src << Bold(Red("Health: [m.hp]/[m.max_hp]"))

@@ -1,0 +1,87 @@
+{
+	"spell_bala": {
+		"name": "Bala",
+		"cost": 0,
+		"cooldown": 0,
+		"duration": 100,
+		"damage_type": "magic",
+		"damage_multiplier": {"physical": 0, "magic": 0.5},
+		"step_speed": 30
+	},
+	"spell_getsuga": {
+		"name": "Getsuga Tensho",
+		"cost": 0,
+		"cooldown": 0,
+		"duration": 100,
+		"damage_type": "physical",
+		"damage_multiplier": {"physical": 1.5, "magic": 0},
+		"step_speed": 36
+	},
+	"spell_getsuga_black": {
+		"name": "Getsuga Tensho",
+		"cost": 0,
+		"cooldown": 0,
+		"duration": 100,
+		"damage_type": "physical",
+		"damage_multiplier": {"physical": 1.5, "magic": 0},
+		"step_speed": 36
+	},
+	"spell_nake": {
+		"name": "Nake",
+		"cost": 0,
+		"cooldown": 0,
+		"duration": 100,
+		"damage_type": "magic",
+		"damage_multiplier": {"physical": 0.5, "magic": 1.2},
+		"step_speed": 30
+	},
+	"spell_hado_4_byakurai": {
+		"name": "Hado #4: Byakurai",
+		"cost": 1,
+		"cooldown": 150,
+		"duration": 10,
+		"damage_type": "magic",
+		"damage_multiplier": {"physical": 0, "magic": 1},
+		"step_speed": 32,
+		"pierce": true
+	},
+	"spell_hado_31_shakkaho": {
+		"name": "Hado #31: Shakkaho",
+		"cost": 1,
+		"cooldown": 200,
+		"duration": 20,
+		"damage_type": "magic",
+		"damage_multiplier": {"physical": 0, "magic": 1.3},
+		"step_speed": 20,
+		"knockback": 16,
+		"smoke_scale": 1
+	},
+	"spell_hado_33_sokatsui": {
+		"name": "Hado #33: Sokatsui",
+		"cost": 1,
+		"cooldown": 450,
+		"duration": 20,
+		"damage_type": "magic",
+		"damage_multiplier": {"physical": 0, "magic": 1.6},
+		"step_speed": 20,
+		"knockback": 16,
+		"smoke_scale": 1.5
+	},
+	"spell_hado_63_raikouhou": {
+		"name": "Hado #63: Raikoho",
+		"cost": 1,
+		"cooldown": 450,
+		"duration": 20,
+		"damage_type": "magic",
+		"damage_multiplier": {"physical": 0, "magic": 2},
+		"step_speed": 24
+	},
+	"spell_hado_90_kurohitsugi": {
+		"name": "Hado #90: Kurohitsugi",
+		"cost": 1,
+		"cooldown": 600,
+		"range": 96,
+		"damage_type": "magic",
+		"damage_multiplier": {"physical": 0, "magic": 3}
+	}
+}

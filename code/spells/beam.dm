@@ -22,6 +22,7 @@ spell/beam
 		trail_obj = new
 		trail_obj.icon = trail_icon || icon
 		trail_obj.icon_state = trail_state
+		trail_obj.dir = dir
 		trail_obj.layer = layer - 0.05
 		trail_obj.pixloc = origin
 		trail_obj.alpha = 0 // nothing to show until the head has moved
@@ -45,10 +46,13 @@ spell/beam
 			if(!length)
 				return
 
+			var/angle = atan2(delta)
 			var/matrix/m = matrix()
+			if(directional_icon)
+				m.Turn(-angle)	// art already faces the travel direction: turn it south first, as the steps below expect
 			m.Scale(trail_width, length / world.icon_size)	// stretch along the beam (the art's y axis)
 			m.Translate(0, -length / 2)						// start at the origin instead of centered on it
-			m.Turn(atan2(delta))								// south-facing art -> travel direction
+			m.Turn(angle)									// south-facing art -> travel direction
 
 			// the head glides over step_delay, so the trail follows at the same pace
 			animate(trail_obj, transform = m, alpha = 255, time = step_delay)

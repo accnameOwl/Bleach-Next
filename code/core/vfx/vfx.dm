@@ -37,10 +37,3 @@ atom/movable/proc
 		return V
 
 
-/**
-* How to use:
-
-mob/player/verb/spawn_vfx()
-	new /vfx/displacement/shockwave/ripple(loc)
-
-*/

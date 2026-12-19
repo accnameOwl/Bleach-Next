@@ -4,7 +4,7 @@ mob/NPC
 
 	New()
 		..()
-		get_vars_from_json(json_data_npc[json_id])
+		npc_table.apply(json_id, src)
 
 	proc/step_rand_loop()
 		while(src && !is_dead)

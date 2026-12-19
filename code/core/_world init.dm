@@ -24,6 +24,12 @@ world
 		log_message += "Loaded auction house: [auctioneer.load() ? "OK" : "Error"]<br>"
 		Tickers += auctioneer
 
+		// static data tables (code/core/json_data.dm)
+		log_message += "Loaded spells: [spell_table.loaded() ? "OK" : "Error"]<br>"
+		log_message += "Loaded monsters: [monster_table.loaded() ? "OK" : "Error"]<br>"
+		log_message += "Loaded npcs: [npc_table.loaded() ? "OK" : "Error"]<br>"
+		log_message += "Loaded player defaults: [player_table.loaded() ? "OK" : "Error"]<br>"
+
 
 		///////////////////////////////////////
 		////// SET GLOBAL HTML TEMPLATES //////

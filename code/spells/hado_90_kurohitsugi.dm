@@ -1,7 +1,6 @@
 // A black coffin that closes around the closest target: sure to hit.
 // The target can't move while it closes, and takes more damage for a while after.
 spell/hado_90_kurohitsugi
-	name = "Hado #90: Kurohitsugi"
 	icon = 'hado_90_kurohitsugi_48x64.dmi'
 	id = "spell_hado_90_kurohitsugi"
 	layer = MOB_LAYER + 1 // over the target it encloses
@@ -9,13 +8,7 @@ spell/hado_90_kurohitsugi
 	bound_width = 48
 	bound_height = 64
 
-	cost = SPELL_MANA_HADO_90_KUROHITSUGI
-	cooldown = SPELL_CD_HADO_90_KUROHITSUGI
-	range = SPELL_RANGE_HADO_90_KUROHITSUGI
-
 	duration = SPELL_ANIM_HADO_90_KUROHITSUGI // lives as long as its animation
-	damage_multiplier = alist((TYPE_PHYSICAL)=0, (TYPE_MAGIC)=3)
-	damage_type = TYPE_MAGIC
 
 	moves = FALSE
 	collides = FALSE // only ever hits `target`
@@ -52,7 +45,8 @@ mob/castable/verb/Kurohitsugi()
 	set category = "Attacks"
 	set name = "Hado #90: Kurohitsugi"
 
-	var/mob/victim = closest_spell_target(SPELL_RANGE_HADO_90_KUROHITSUGI)
+	var/json/template/spell/data = spell_data(/spell/hado_90_kurohitsugi)
+	var/mob/victim = closest_spell_target(data?.range || 0)
 	if(!victim)
 		client?.chat("log", "No target within range.")
 		return

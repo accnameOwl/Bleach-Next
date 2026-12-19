@@ -3,20 +3,8 @@
 spell/hado_33_sokatsui
 	parent_type = /spell/hado_31_shakkaho
 
-	name = "Hado #33: Sokatsui"
 	icon = 'hado_33_sokatsui.dmi'
 	id = "spell_hado_33_sokatsui"
-
-	cost = SPELL_MANA_HADO_33_SOKATSUI
-	cooldown = SPELL_CD_HADO_33_SOKATSUI
-
-	damage_multiplier = alist((TYPE_PHYSICAL)=0, (TYPE_MAGIC)=1.6)
-
-	smoke_scale = 1.5
-
-	// This icon has 4 directions of its own, so it faces the right way without turning.
-	rotate_towards(Dir)
-		return
 
 
 // +10% reiatsu for the caster.

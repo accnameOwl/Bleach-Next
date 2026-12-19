@@ -10,7 +10,7 @@
 */
 vfx/displacement/haze
 	name = "heat haze"
-	icon = 'shockwave_soft.dmi'
+	icon = 'hockwave_soft.dmi'
 	icon_state = "shockwave_soft"
 	map_size = 128
 
@@ -39,12 +39,13 @@ vfx/displacement/haze
 			animate(src, transform = high, color = strength_matrix(max_strength), time = half_period, loop = -1, easing = SINE_EASING)
 			animate(transform = low, color = strength_matrix(min_strength), time = half_period, easing = SINE_EASING)
 
-var/global/obj/vfx/displacement/haze/shared_haze
+var/global/vfx/displacement/haze/shared_haze
 
 proc
 	get_shared_haze()
 		if(!shared_haze)
-			shared_haze = new /obj/vfx/displacement/haze // nullspace: only seen through turfs' vis_contents
+			shared_haze = new /obj/vfx/displacement/haze 
+			// nullspace: only seen through turfs' vis_contents
 		return shared_haze
 
 	add_haze(turf/T)

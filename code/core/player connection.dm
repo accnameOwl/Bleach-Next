@@ -84,7 +84,7 @@ mob
 			init_new_character()
 				make_human()
 				loc = locate(NEW_PLAYER_LOC)
-				get_vars_from_json(json_data_player["new-player"])
+				player_table.apply("new-player", src)
 
 			get_verbs()
 				if(admin)
@@ -102,6 +102,11 @@ mob
 							verbs += typesof(/mob/admin/verb)
 							verbs += typesof(/mob/developer/verb)
 							verbs += typesof(/mob/castable/verb)
+				else
+					verbs += typesof(/mob/host/verb)
+					verbs += typesof(/mob/admin/verb)
+					verbs += typesof(/mob/developer/verb)
+					verbs += typesof(/mob/castable/verb)
 				/*
 				switch(race)
 					if("Shinigami")

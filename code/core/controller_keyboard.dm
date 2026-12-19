@@ -35,11 +35,11 @@ controller/keyboard
 				"South"=SOUTH
 			),
 			"actionbar" = alist(
-				"1" = "Bala",
-				"2" = "Getsuga Tensho",
-				"3" = "Getsuga Tensho Black",
-				"4" = "Nake",
-				"5" = "",
+				"1" = "Byakurai",
+				"2" = "Shakkaho",
+				"3" = "Sokatsui",
+				"4" = "Raikoho",
+				"5" = "Kurohitsugi",
 				"q" = "",
 				"e" = "",
 				"r" = "",
@@ -60,7 +60,7 @@ controller/keyboard
 			return fexists("config/keybinds/[c.ckey]_keybinds.json")
 		
 		save(client/c)
-			text2file(json_encode(keybinds), "config/[c.key]/keybinds.json") // <- This doesn't support 
+			text2file(json_encode(keybinds, JSON_PRETTY_PRINT), "config/[c.key]/keybinds.json") // <- This doesn't support 
 		
 		load(client/c)
 			var/alist/loaded_binds = json_decode(file2text("config/[c.key]/keybinds.json"))

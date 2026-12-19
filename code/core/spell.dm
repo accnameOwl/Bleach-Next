@@ -30,36 +30,42 @@ mob
 
 		/**
 		 * Checks cooldown and reishi(mana) for a spell type, and pays for it.
-		 * Reads `cost` and `cooldown` from the spell type, so no instance is needed.
+		 * Reads `cost` and `cooldown` from the spell table (spells.json), so no instance is needed.
 		 * returns TRUE if the spell may be cast.
 		 */
 		start_cast(spell_type)
 			var/spell/S = spell_type
+			var/json/template/spell/data = spell_data(spell_type)
+			var/spell_name = data?.name || initial(S.name)
 			if(is_dead)
 				return FALSE
 			if(spell_cooldown(spell_type))
-				client?.chat("log", "[initial(S.name)] is not ready.")
+				client?.chat("log", "[spell_name] is not ready.")
 				return FALSE
-			var/cost = initial(S.cost)
+			var/cost = isnull(data?.cost) ? initial(S.cost) : data.cost
 			if(mana < cost)
-				client?.chat("log", "Not enough reishi to cast [initial(S.name)].")
+				client?.chat("log", "Not enough reishi to cast [spell_name].")
 				return FALSE
 
 			mana -= cost
 			client?.dirty_stat("mana")
-			spell_cooldown_update(spell_type, initial(S.cooldown))
+			spell_cooldown_update(spell_type, isnull(data?.cooldown) ? initial(S.cooldown) : data.cooldown)
 			return TRUE
 
 		/**
-		 * Where a spell of `spell_type` spawns: centered just in front of the caster's bounds.
+		 * Where a spell of `spell_type` spawns: centered just in front of the caster's sprite.
+		 * Goes by the sprite (one tile, drawn bound_x/bound_y before the bounding box),
+		 * not the smaller bounding box, so the spell lines up with what players see.
 		 * Assumes the spell's bound_x/bound_y are 0.
 		 */
 		spell_spawn_pixloc(spell_type, Dir = dir)
 			var/spell/S = spell_type
 			var/w = initial(S.bound_width)
 			var/h = initial(S.bound_height)
+			var/half = world.icon_size / 2
 			var/vector/v = dir2vec(Dir, 1)
-			return pixloc(bound_pixloc(src, Dir), vector(-w/2 + v.x*w/2, -h/2 + v.y*h/2))
+			var/pixloc/sprite_center = pixloc(src, -bound_x + half, -bound_y + half)
+			return pixloc(sprite_center, vector(-w/2 + v.x*(half + w/2), -h/2 + v.y*(half + h/2)))
 
 		// Pays for and fires a projectile spell in `Dir`. returns the spell, or null.
 		cast_projectile(spell_type, Dir = dir)
@@ -100,6 +106,53 @@ mob
 				return
 			force_step(Dir, dist)
 
+// The spell table entry for `spell_type` (by its `id`), or null.
+proc/spell_data(spell_type)
+	var/spell/S = spell_type
+	return spell_table.get(initial(S.id))
+
+/**
+ * A spell's entry in spells.json, keyed by the spell's `id`.
+ * Only vars an entry has are set on the spell; the rest keep the spell type's values.
+ * A var that only some spells have (e.g. knockback) goes on those spells' entries only.
+ *
+ * Times are in deciseconds, distances in pixels.
+ * damage_type is "physical" or "magic"; damage_multiplier is {"physical": x, "magic": y}.
+ */
+json/template/spell
+	var
+		name
+		cost
+		cooldown
+		range
+		duration
+		damage_type
+		damage_multiplier
+		step_speed
+		pierce
+		knockback		// /spell/hado_31_shakkaho and subtypes
+		smoke_scale		// /spell/hado_31_shakkaho and subtypes
+
+	apply(spell/S)
+		..()
+		// json has no number keys or constants: turn the names into TYPE_* values
+		if(!isnull(damage_type))
+			S.damage_type = damage_type_from_name(damage_type)
+		if(!isnull(damage_multiplier))
+			S.damage_multiplier = alist(
+				(TYPE_PHYSICAL) = damage_multiplier["physical"] || 0,
+				(TYPE_MAGIC) = damage_multiplier["magic"] || 0,
+			)
+		return S
+
+	proc/damage_type_from_name(type_name)
+		switch(type_name)
+			if("physical")	return TYPE_PHYSICAL
+			if("magic")		return TYPE_MAGIC
+			if("heal")		return TYPE_HEAL
+		world.log << "spells.json: unknown damage_type \"[type_name]\""
+		return TYPE_PHYSICAL
+
 spell/var/const
 	DESTROY_ON_BUMP
 	TRAIL = 2
@@ -109,16 +162,22 @@ spell
 	parent_type = /mob
 	layer = MOB_LAYER
 	density = 0 // hits are found with obounds() in check_hits(), so spells never block or get blocked.
+	// /mob sets bound_x = 10 (Bleach Next.dm): undone so the bounds match the icon.
+	bound_x = 0
+	bound_y = 0
 	bound_width = 32
 	bound_height = 32
 	var
 		id
 
+		directional_icon = FALSE // the icon has its own N/S/E/W states: faced with `dir`, not turned with `transform`.
+
 		duration = 0
 		start_time
 		end_time = 0
 
-		cost = 0 // reishi(mana) per cast. Use the SPELL_MANA_* defines.
+		// The values below are defaults: each spell's own come from its entry in spells.json (see /json/template/spell).
+		cost = 0 // reishi(mana) per cast.
 		cooldown = 0
 		range = 0
 		keep_armed = FALSE // if a spell is kept in hand to be cast.
@@ -146,6 +205,7 @@ spell
 
 	New(pixloc/loc, Dir, mob/caster, time=world.time)
 		. = ..()
+		spell_table.apply(id, src) // values from spells.json, before they are used below
 		src.pixloc = loc
 		src.origin = src.pixloc
 		src.owner = caster
@@ -204,6 +264,8 @@ spell
 			return
 
 		rotate_towards(Dir = dir)
+			if(directional_icon)
+				return
 			var/vector/spawn_direction = dir2vec(Dir, 1)
 			if(spawn_direction.x||spawn_direction.y)
 				transform = matrix(atan2(spawn_direction), MATRIX_ROTATE)

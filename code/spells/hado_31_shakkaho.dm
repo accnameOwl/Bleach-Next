@@ -1,21 +1,13 @@
 // A ball of fire that explodes on impact, knocking the target back.
 spell/hado_31_shakkaho
-	name = "Hado #31: Shakkaho"
 	icon = 'hado_31_shakkaho.dmi'
 	id = "spell_hado_31_shakkaho"
 
-	cost = SPELL_MANA_HADO_31_SHAKKAHO
-	cooldown = SPELL_CD_HADO_31_SHAKKAHO
-
-	duration = SECOND(2)
-	damage_multiplier = alist((TYPE_PHYSICAL)=0, (TYPE_MAGIC)=1.3)
-	damage_type = TYPE_MAGIC
-
-	step_speed = 20
+	directional_icon = TRUE // the icon has 4 directions (so has Sokatsui's)
 
 	var
 		smoke_scale = 1
-		knockback = SPELL_KNOCKBACK_HADO_31_SHAKKAHO
+		knockback = 0 // pixels
 
 	on_hit(mob/m)
 		explode(m)

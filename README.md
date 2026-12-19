@@ -5,6 +5,9 @@ A modern, ground-up reimagining of the classic BYOND game **Bleach: Souls of Cha
 > **Status:** Early development / active work in progress
 > **Language:** Dream Maker (BYOND) · **Platform:** BYOND 516.1689
 
+> [!NOTE]
+> This repository is public mainly so fellow community programmers can look inside and see how the code works. It is shared mostly for educational purposes. If you would like to collaborate, please contact me directly (see [Contact](#contact) below).
+
 ---
 
 ## About

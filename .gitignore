@@ -3,9 +3,12 @@ DM_PROJECT.rsc
 DM_PROJECT.dyn.rsc
 DM_PROJECT.int
 DM_PROJECT.dmb
+*.zip
+unit test/
 assets/
 **/**.dmi
 **/**.png
 **/**.jpg
 saves/
 backup/
+Bleach Next.dme

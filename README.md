@@ -62,8 +62,6 @@ Bleach-NeXt/
 ├── map/              # Map files (.dmm)
 ├── bleachnext.ico    # Application icon
 ├── Bleach Next.dm    # World settings
-├── generate_dme.bat  # Writes Bleach Next.dme from the project's files (Windows)
-├── generate_dme.sh   # The same, for Linux and macOS
 ├── publish.bat       # Copies the compiled build into ../Bleach-next_<version> (Windows)
 ├── publish.sh        # The same, for Linux and macOS
 └── README.md

@@ -361,12 +361,14 @@ spell
 		calc_pixloc_from_bounds(pixloc/pl)
 
 
-// Fades `a` out over `time`, then removes it from the map.
+// Fades `a` out over `time` (after `delay`), then removes it from the map.
 // A global proc on purpose: a spawn() inside a deleted spell's proc would be killed with it.
-proc/fade_and_remove(atom/movable/a, time = 3)
+proc/fade_and_remove(atom/movable/a, time = 3, delay = 0)
 	set waitfor = FALSE
 	if(!a)
 		return
+	if(delay)
+		sleep(delay)
 	animate(a, alpha = 0, time = time)
 	sleep(time)
 	a.loc = null

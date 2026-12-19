@@ -1,0 +1,126 @@
+# Build tools
+
+Two batch files in the project root handle the build files that aren't code:
+
+| Script | What it does |
+|---|---|
+| `generate_dme.bat` | Writes `Bleach Next.dme` from the files in the project |
+| `publish.bat` | Copies the compiled build into `../Bleach-next_<version>` |
+
+Both run from anywhere (they work in the folder they're in) and print their usage with `-h`, `--help` or `/?`.
+Any other argument prints the usage and exits with code 1.
+
+On Windows, double-click them or run them from `cmd`. On Linux, run them through Wine from the project folder:
+
+```
+wine cmd /c generate_dme.bat
+wine cmd /c publish.bat
+```
+
+---
+
+## generate_dme.bat
+
+`Bleach Next.dme` is not in git (see `.gitignore`). It's generated from the project's files, so it can't go stale or conflict between branches.
+
+**Run it:**
+- once after cloning, before opening or compiling the project
+- after adding, moving or deleting a `.dm`, `.dmm` or `.dmf` file
+- after adding or removing a folder with icons in it
+
+### What it writes
+
+The same format Dream Maker writes:
+
+```
+// DM Environment file for DM_PROJECT.dme.
+...
+// BEGIN_FILE_DIR
+#define FILE_DIR .
+#define FILE_DIR "assets"
+...
+// END_FILE_DIR
+
+// BEGIN_PREFERENCES
+#define DEBUG
+// END_PREFERENCES
+
+// BEGIN_INCLUDE
+#include "Bleach Next.dm"
+#include "_defines\_define.dm"
+...
+// END_INCLUDE
+```
+
+- **FILE_DIR**: `.` first, then every folder that holds a `.dmi`, `.png` or `.svg` file, and every folder above one (so `assets` is listed even though its images are all in subfolders). Paths use `/`.
+- **INCLUDE**: every `.dm`, `.dmf` and `.dmm` file, except the paths in `EXCLUDE`. Paths use `\`.
+- **Order**: folder by folder, a folder's files come before its subfolders. Names are compared lowercase, character by character, and a name comes before longer names that start with it. For example `_world init.dm` comes before `actor.dm`, and `Item.dm` sits between `hud_buttons.dm` and `json_data.dm`.
+- **Preferences**: always `#define DEBUG`.
+- Line endings are CRLF, like Dream Maker's.
+
+### Leaving files out
+
+Files that exist but must not be compiled are listed in `EXCLUDE` at the top of the script. Paths are relative to the project folder, and folders end with `\`:
+
+```bat
+set EXCLUDE=".git\" ".vscode\" "unit test\" "code\global\auctioneer.dm" "code\core\vfx\displacement.dm" ...
+```
+
+Currently excluded:
+
+| Path | Why |
+|---|---|
+| `.git\`, `.vscode\` | not part of the project |
+| `unit test\` | test files, not part of the game |
+| `code\global\auctioneer.dm` | replaced by `auctionhouse.dm` |
+| `code\core\vfx\displacement.dm`, `haze.dm`, `shake.dm`, `shockwave.dm`, `vfx.dm` | work in progress, not built yet |
+
+When one of these is ready to be compiled, remove it from `EXCLUDE` and run the script again.
+New files need no change: they are picked up on the next run.
+
+---
+
+## publish.bat
+
+Copies the last compiled build into a folder next to the project, named after the game's version:
+
+```
+../Bleach-next_<version>/
+├── Bleach Next.dmb
+├── Bleach Next.rsc
+├── Bleach Next.dyn.rsc    (if there is one)
+├── config/
+├── dependencies/
+├── docs/
+└── interface/
+```
+
+**Compile first.** It publishes whatever `.dmb` and `.rsc` were built last, and stops if either is missing.
+
+### The version
+
+`<version>` is `world/version`, read from the `version = ...` line in `Bleach Next.dm`.
+If that line names a `#define`, the define's value is used:
+
+```dm
+#define TEST_BUILD 0.4
+...
+world
+	version = TEST_BUILD		// publishes to ../Bleach-next_0.4
+```
+
+So publishing a new version only takes changing the version in the code.
+If the value is a name that isn't a `#define` in `Bleach Next.dm`, the script stops instead of guessing.
+If `world/version` or its define moves to another file, change `SOURCE` at the top of the script.
+
+### Publishing the same version again
+
+If `../Bleach-next_<version>` already exists, files are copied over it and **nothing is deleted**.
+A server run from a published folder writes `saves/`, `log/` and players' keybinds there, and those are kept.
+
+The other side of that: a file removed from the project (from `dependencies/`, for instance) stays in an existing publish folder until it's deleted by hand.
+
+### Things to keep in mind
+
+- `config/` is copied whole. It holds the default `keybinds.json`, but the game saves each player's keybinds as `config/<key>/keybinds.json`: any of those in the project folder are published too.
+- `dependencies/` is copied whole too, including any data files the game doesn't use.

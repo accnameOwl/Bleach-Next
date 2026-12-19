@@ -61,7 +61,7 @@ Bleach-NeXt/
 ├── interface/        # DMF interface files
 ├── map/              # Map files (.dmm)
 ├── bleachnext.ico    # Application icon
-├── Bleach Next.dm    # World settings and version
+├── Bleach Next.dm    # World settings
 ├── generate_dme.bat  # Writes Bleach Next.dme from the project's files
 ├── publish.bat       # Copies the compiled build into ../Bleach-next_<version>
 └── README.md
@@ -96,7 +96,7 @@ Not in git (see `.gitignore`):
 | Script | What it does |
 |---|---|
 | `generate_dme.bat` | Writes `Bleach Next.dme` from the project's files. Files that must not be compiled are listed in `EXCLUDE` at the top of the script. |
-| `publish.bat` | Copies the compiled build (`.dmb`, `.rsc`) and the `dependencies`, `docs`, `interface` and `config` folders into `../Bleach-next_<version>`, where `<version>` is `world/version`. Compile first. |
+| `publish.bat` | Copies the compiled build (`.dmb`, `.rsc`) and the `dependencies`, `docs`, `interface` and `config` folders into `../Bleach-next_<version>`, where `<version>` is `server.build_version` in `dependencies/json/config.json`. Compile first. |
 
 Both print their usage with `-h` or `--help`. On Linux, run them through Wine: `wine cmd /c generate_dme.bat`.
 See [docs/Build tools.md](docs/Build%20tools.md) for details.

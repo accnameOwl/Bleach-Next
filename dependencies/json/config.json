@@ -1,6 +1,7 @@
 {
 	"server":{
-		"status":""
+		"status":"",
+		"build_version":0.1
 	},
 	"reboot":{
 		"enabled":false,

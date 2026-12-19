@@ -4,6 +4,7 @@ config
 	server
 		var
 			status = ""
+			build_version=0
 		New()
 	reboot
 		var

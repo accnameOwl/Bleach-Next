@@ -99,19 +99,24 @@ Copies the last compiled build into a folder next to the project, named after th
 
 ### The version
 
-`<version>` is `world/version`, read from the `version = ...` line in `Bleach Next.dm`.
-If that line names a `#define`, the define's value is used:
+`<version>` is `server.build_version` in `dependencies/json/config.json`:
 
-```dm
-#define TEST_BUILD 0.4
-...
-world
-	version = TEST_BUILD		// publishes to ../Bleach-next_0.4
+```json
+{
+	"server":{
+		"status":"",
+		"build_version":0.1
+	},
+	...
+}
 ```
 
-So publishing a new version only takes changing the version in the code.
-If the value is a name that isn't a `#define` in `Bleach Next.dm`, the script stops instead of guessing.
-If `world/version` or its define moves to another file, change `SOURCE` at the top of the script.
+This publishes to `../Bleach-next_0.1`. To publish a new version, change `build_version` and compile.
+
+- The value can be a number (`0.1`) or a string (`"0.1-beta"`).
+- Only `build_version` inside `"server"` counts; a key with the same name in another section is ignored.
+- The script reads `config.json` line by line, as it's written now: one key per line. If `build_version` is missing, the script stops instead of guessing.
+- To read the version from a different file, change `CONFIG` at the top of the script.
 
 ### Publishing the same version again
 

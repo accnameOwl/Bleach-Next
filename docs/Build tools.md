@@ -1,25 +1,30 @@
 # Build tools
 
-Two batch files in the project root handle the build files that aren't code:
+Two scripts in the project root handle the build files that aren't code. Each comes in two versions that do the same thing: a `.bat` for Windows and a `.sh` for Linux and macOS.
 
 | Script | What it does |
 |---|---|
-| `generate_dme.bat` | Writes `Bleach Next.dme` from the files in the project |
-| `publish.bat` | Copies the compiled build into `../Bleach-next_<version>` |
+| `generate_dme.bat` / `generate_dme.sh` | Writes `Bleach Next.dme` from the files in the project |
+| `publish.bat` / `publish.sh` | Copies the compiled build into `../Bleach-next_<version>` |
 
-Both run from anywhere (they work in the folder they're in) and print their usage with `-h`, `--help` or `/?`.
+All of them run from anywhere (they work in the folder they're in) and print their usage with `-h` or `--help` (the `.bat` files also take `/?`).
 Any other argument prints the usage and exits with code 1.
 
-On Windows, double-click them or run them from `cmd`. On Linux, run them through Wine from the project folder:
+On Windows, double-click the `.bat` files or run them from `cmd`. On Linux or macOS, run the `.sh` files:
 
 ```
-wine cmd /c generate_dme.bat
-wine cmd /c publish.bat
+./generate_dme.sh
+./publish.sh
 ```
+
+The `.sh` files need bash 4 or newer. macOS ships bash 3.2, so install a newer bash there (`brew install bash`) and run them with it.
+The `.bat` files also work on Linux through Wine (`wine cmd /c generate_dme.bat`), but much more slowly.
+
+**Keep the two versions in step.** `EXCLUDE` (in both generators) and `CONFIG` and `FOLDERS` (in both publish scripts) are set separately in each file. Change one, change the other.
 
 ---
 
-## generate_dme.bat
+## generate_dme.bat / generate_dme.sh
 
 `Bleach Next.dme` is not in git (see `.gitignore`). It's generated from the project's files, so it can't go stale or conflict between branches.
 
@@ -30,7 +35,7 @@ wine cmd /c publish.bat
 
 ### What it writes
 
-The same format Dream Maker writes:
+The same format Dream Maker writes. Both versions write the same file, byte for byte:
 
 ```
 // DM Environment file for DM_PROJECT.dme.
@@ -60,10 +65,14 @@ The same format Dream Maker writes:
 
 ### Leaving files out
 
-Files that exist but must not be compiled are listed in `EXCLUDE` at the top of the script. Paths are relative to the project folder, and folders end with `\`:
+Files that exist but must not be compiled are listed in `EXCLUDE` at the top of both scripts. Paths are relative to the project folder, and folders end with a slash: `\` in the `.bat`, `/` in the `.sh`.
 
 ```bat
 set EXCLUDE=".git\" ".vscode\" "unit test\" "code\global\auctioneer.dm" "code\core\vfx\displacement.dm" ...
+```
+
+```bash
+EXCLUDE=(".git/" ".vscode/" "unit test/" "code/global/auctioneer.dm" "code/core/vfx/displacement.dm" ...)
 ```
 
 Currently excluded:
@@ -75,12 +84,12 @@ Currently excluded:
 | `code\global\auctioneer.dm` | replaced by `auctionhouse.dm` |
 | `code\core\vfx\displacement.dm`, `haze.dm`, `shake.dm`, `shockwave.dm`, `vfx.dm` | work in progress, not built yet |
 
-When one of these is ready to be compiled, remove it from `EXCLUDE` and run the script again.
+When one of these is ready to be compiled, remove it from `EXCLUDE` in both scripts and run one of them again.
 New files need no change: they are picked up on the next run.
 
 ---
 
-## publish.bat
+## publish.bat / publish.sh
 
 Copies the last compiled build into a folder next to the project, named after the game's version:
 
@@ -116,7 +125,7 @@ This publishes to `../Bleach-next_0.1`. To publish a new version, change `build_
 - The value can be a number (`0.1`) or a string (`"0.1-beta"`).
 - Only `build_version` inside `"server"` counts; a key with the same name in another section is ignored.
 - The script reads `config.json` line by line, as it's written now: one key per line. If `build_version` is missing, the script stops instead of guessing.
-- To read the version from a different file, change `CONFIG` at the top of the script.
+- To read the version from a different file, change `CONFIG` at the top of both scripts.
 
 ### Publishing the same version again
 

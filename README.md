@@ -53,7 +53,6 @@ Bleach-NeXt/
 │   │   └── item/     # Equipment and items
 │   ├── spells/       # Spell definitions
 │   └── *.dm          # Vector and direction helpers, damage text
-├── config/           # Default client config (keybinds); players' configs are saved here at runtime
 ├── dependencies/
 │   ├── html/         # HTML templates
 │   ├── js/           # JavaScript for browser windows

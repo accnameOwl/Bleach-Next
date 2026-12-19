@@ -74,8 +74,8 @@ Bleach-NeXt/
    git clone https://github.com/<your-username>/<repo-name>.git
    ```
 2. Run `generate_dme.bat` to create `Bleach Next.dme`. The `.dme` is generated, not kept in git.
-   Run it again whenever you add, move or delete code, maps or icon folders.
-3. Open `Bleach Next.dme` in **Dream Maker**.
+   -# Running vintage with the DreamMaker IDE or staying modern with VSCode along with DM auxtools automatically handles the dme for you.
+3. Open `Bleach Next.dme` in **Dream Maker**, or the `/Bleach-Next` in VScode.
 4. Compile with **Build → Compile** (or press `F5`).
 5. Run with **Build → Run** to launch the game in **Dream Seeker**.
 

@@ -36,6 +36,7 @@ This is a solo project. It is published as a showcase of my work with DM and gam
 ```
 Bleach-NeXt/
 ├── .github/          # Issue templates
+├── .vscode/          # Editor settings
 ├── _defines/         # Global macros and constants
 ├── code/
 │   ├── client/       # Client input and click handling; Interface/ holds login, chat and panel windows
@@ -59,7 +60,6 @@ Bleach-NeXt/
 │   └── json/         # Data tables: spells, monsters, NPCs, players, config, auction house
 ├── docs/             # Design notes and tool documentation
 ├── interface/        # DMF interface files
-├── log/              # Runtime log output
 ├── map/              # Map files (.dmm)
 ├── bleachnext.ico    # Application icon
 ├── Bleach Next.dm    # World settings and version
@@ -68,7 +68,11 @@ Bleach-NeXt/
 └── README.md
 ```
 
-Not in git (see `.gitignore`): `assets/` and other image files, `saves/`, `unit test/`, `.zip` backups and the generated `Bleach Next.dme`.
+Not in git (see `.gitignore`):
+- `assets/` and all image files (`.dmi`, `.png`, `.jpg`)
+- Build output: `Bleach Next.dmb`, `.rsc`, `.dyn.rsc`, `.int`, and the generated `Bleach Next.dme`
+- Runtime folders: `log/`, `saves/`
+- `unit test/`, `backup/` and `.zip` archives
 
 ## Getting Started
 

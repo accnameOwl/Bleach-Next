@@ -3,7 +3,6 @@ spell/hado_31_shakkaho
 	icon = 'hado_31_shakkaho.dmi'
 	id = "spell_hado_31_shakkaho"
 
-	directional_icon = TRUE // the icon has 4 directions (so has Sokatsui's)
 
 	var
 		smoke_scale = 1

@@ -2,7 +2,6 @@
 spell/beam/hado_63_raikouhou
 	icon = 'hado_63_raikouhou.dmi'
 	id = "spell_hado_63_raikouhou"
-	directional_icon = TRUE // head and "trail" both have 4 directions
 	trail_state = "trail"
 
 	on_hit(mob/m)

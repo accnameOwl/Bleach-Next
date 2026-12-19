@@ -88,6 +88,16 @@ config
 		// /config/New() creates every sub-config; override so this one doesn't.
 		New()
 
+// The template of auctioneer.json, whose one entry, "config", is set on /auctioneer's config.
+// Keys it leaves out keep the defaults above.
+json/table/auction_config
+	var
+		update_interval
+		chunk_size
+		default_duration
+		max_duration
+		min_bid_increment
+
 
 auctioneer
 	parent_type = /ticker	// world.Tick() calls Tick() on everything in `Tickers`
@@ -486,6 +496,11 @@ auctioneer
 
 		db_commit()
 			db_execute(new/database/query("COMMIT"))
+
+		// Sets the settings from auctioneer.json on `config`. returns TRUE if it had them.
+		// Called from world/New().
+		load_config()
+			return !!json_auction_config.apply("config", config)
 
 		// Opens the database, creates the tables and loads active auctions.
 		// Called from world/New().

@@ -3,12 +3,12 @@
 MAP_PLANE_MASTERS: 
 MAP_ZOOM: 1.500
 LAST_COMPILE_TIME: 1794774768
-DIR: assets\icons assets\icons\effects assets\icons\items assets\icons\mob assets\icons\npcs assets\icons\shinigami assets\icons\shinigami\bankai assets\icons\spell code code\core map 
+DIR: assets assets\icons assets\icons\effects assets\icons\items assets\icons\mob assets\icons\npcs assets\icons\shinigami assets\icons\shinigami\bankai assets\icons\spell code code\core map 
 AUTO_FILE_DIR: ON
 MAP_ICON_TYPE: 0
 LAST_COMPILE_VERSION: 516.1688
-WINDOW: map\small_map.dmm
-FILE: map\small_map.dmm
+WINDOW: assets\icons\spell\hado_63_raikouhou.dmi
+FILE: assets\icons\spell\hado_63_raikouhou.dmi
 MAP_INSTANCE_MODE: copy
 */
 // END_INTERNALS

@@ -63,13 +63,16 @@ config
 
 	proc
 
+		// Sets each section of config.json (json_config) on the sub-config of the same name.
+		// returns TRUE if config.json had any sections.
 		load()
-			set background = 1
-			var/list/data = json_decode(file2text("dependencies/json/config.json"))
-			for(var/subtype in data)
-				for(var/key in data[subtype])
-					vars[subtype].vars[key] = data[subtype][key]
-			world.log << "<br>Loaded world config: \"./dependencies/json/config.json\"</font>"
+			for(var/section in json_config.allocator)
+				var/config/sub = (section in vars) && vars[section]
+				if(!istype(sub, /config))
+					world.log << "config.json: no sub-config for section \"[section]\""
+					continue
+				json_config.apply(section, sub)
+			return length(json_config.allocator) > 0
 
 		save()
 			//TODO: Inversive load functionality to json file.

@@ -135,7 +135,23 @@ json
 			if(!fexists(path))
 				world.log << "json.import: could not locate file [path]"
 				return
-			return decode(file2text(path))
+			var/alist/decoded = alist()
+			try
+				decoded = json_decode(file2text(path))
+			catch(var/exception/e)
+				debug.exception("/json::import() -> Could not properly decode json [path]: [e.name]")
+				return
+			for(var/k,v in decoded)
+				if(skipped_keys[k])
+					continue
+				if(!(k in vars))
+					debug.warn("/json::import() -> Could not find [k] in [src].vars")
+					continue
+				vars[k] = v
+			
+			return src
+				
+				
 	
 
 /**************

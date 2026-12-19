@@ -48,10 +48,10 @@ atom/movable
 		is_stunned()
 			return stun_count > 0
 
-		// step() that ignores stuns.
+		// step() that ignores stuns. `Dir` is a direction, or a /vector holding the whole move (Dist unused).
 		force_step(Dir, Dist)
 			forced_move++
-			. = step(src, Dir, Dist)
+			. = isnum(Dir) ? step(src, Dir, Dist) : step(src, Dir)
 			forced_move--
 
 		Glide(Dir=src.dir, Dist=step_speed||step_size||world.icon_size, Delay=src.step_delay)

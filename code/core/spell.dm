@@ -105,11 +105,11 @@ mob
 				return FALSE
 			return TRUE
 
-		// Pushes src `dist` pixels in `Dir`. Works on stunned mobs too.
+		// Pushes src `dist` pixels in `Dir` (diagonals too). Works on stunned mobs too.
 		knockback(Dir, dist)
 			if(!Dir || !dist)
 				return
-			force_step(Dir, dist)
+			force_step(dir2vec(Dir, dist))
 
 // The value `spell_type` has for `key` in spells.json (by the spell's `id`), or null if it isn't set.
 proc/spell_value(spell_type, key)
@@ -229,7 +229,8 @@ spell
 			return
 
 		if(moves && dir && can_step())
-			if(src.Step())
+			// a unit vector, so diagonal steps are step_speed long too, not step_speed on each axis
+			if(src.Step(dir2vec(dir, 1)))
 				on_move()
 				if(move_flags & TRAIL)
 					trail()

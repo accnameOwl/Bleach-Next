@@ -13,9 +13,12 @@ proc/save_admins_to_sav()
 proc/load_admins_from_sav()
 	if(fexists(ADMIN_FILE_DEST))
 		var/savefile/sf = new/savefile(ADMIN_FILE_DEST)
-		var/l
+		var/list/l
 		sf >> l
-		admin_list += l
+		// merge by ckey: `+=` would append the saved entries next to the built-in ones,
+		// doubling the list on every restart. A saved rank replaces the built-in one.
+		for(var/ckey in l)
+			admin_list[ckey] = l[ckey]
 		world.log << ""
 		return 1
 	return 0

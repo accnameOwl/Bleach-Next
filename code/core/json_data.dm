@@ -15,6 +15,8 @@ var/global/json/table
 	monster/json_monsters = new /json/table/monster("dependencies/json/monsters.json")
 	npc/json_npcs = new /json/table/npc("dependencies/json/npc.json")
 	player/json_players = new /json/table/player("dependencies/json/player.json")
+	config/json_config = new /json/table/config("dependencies/json/config.json")
+	auction_config/json_auction_config = new /json/table/auction_config("dependencies/json/auctioneer.json")
 
 
 json/table
@@ -117,6 +119,16 @@ json/table/player
 		stat_crit_chance
 		stat_parry_chance
 		stat_block_chance
+
+/**
+ * config.json: one entry per section ("server", "reboot", ...), set on the /config sub-datum
+ * of the same name by /config/proc/load().
+ * The sections differ, so this template declares no keys: apply() checks each key against
+ * the sub-config's own vars instead.
+ */
+json/table/config
+	is_template_key(key)
+		return !skipped_keys[key]
 
 
 atom

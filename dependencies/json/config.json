@@ -12,7 +12,7 @@
 	"logging":{
 		"enabled":true,
 		"chat":true,
-		"admin":true,
+		"admins":true,
 		"combat":false,
 		"debug":false
 	},

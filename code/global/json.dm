@@ -25,15 +25,62 @@ Notes           :
 
 
 json
+	var/static/alist/skipped_keys = alist(
+		"parent_type" = TRUE,
+		"tag"=TRUE,
+		"type"=TRUE,
+		"vars"=TRUE,
+		"address"=TRUE,
+		"authenticate"=TRUE,
+		"appearance"=TRUE,
+		"byond_build"=TRUE,
+		"byond_version"=TRUE,
+		"computer_id"=TRUE,
+		"connection"=TRUE,
+		"ckey"=TRUE,
+		"client"=TRUE,
+		"cpu"=TRUE,
+		"group"=TRUE,
+		"host"=TRUE,
+		"map_cpu"=TRUE,
+		"parent_type"=TRUE,
+		"reachable"=TRUE,
+		"realtime"=TRUE,
+		"type"=TRUE,
+		"tick_usage"=TRUE,
+		"time"=TRUE,
+		"timeofday"=TRUE,
+		"timezone"=TRUE
+	)
+	var/tmp/alist/allocator = alist()
+
+
 	proc
+		alloc(raw)
+			if(isfile(raw))
+				raw = file2text(raw)
+			else if(!istext(raw))
+				return debug.exception(EXCEPTION("/json::alloc() -> could not establish proper argtype. expecting: file, text"))
+
+			var/alist/decoded = alist()
+			try
+				decoded = json_decode(raw)
+			catch(var/exception/e)
+				debug.exception("/json::alloc() -> Could not properly decode json: [e.name]")
+				return
+			allocator += decoded
+
+
 		// returns: src
 		decode(string)
 			// Forces /alist over /list 
-			var/alist/L = json_decode(string) - READ_ONLY - EXCLUDE_VARS
-			var/alist/matches = vars.Copy() & L
+			var/alist/L = json_decode(string)
+			var/alist/matches = alist(vars.Copy()) & L 
 
-			for(var/k in matches)
-				vars[k] = L[k]
+			for(var/k,v in matches)
+				if(skipped_keys[k])
+					continue
+				vars[k] = v
 			
 			return src
 		
@@ -43,16 +90,20 @@ json
 		
 		// returns: src
 		pull(datum/D)
-			var/alist/L = D.vars.Copy()
-			for(var/k,v in (L &= vars.Copy() - READ_ONLY - EXCLUDE_VARS))
+			var/alist/L = D.vars.Copy() & vars.Copy()
+			for(var/k,v in L)
+				if(skipped_keys[k])
+					continue
 				vars[k] = v
 			
 			return src
 		
 		// returns: D after push
 		push(datum/D)
-			var/alist/L = (vars.Copy() - READ_ONLY - EXCLUDE_VARS)
+			var/alist/L = vars.Copy() 
 			for(var/k,v in L)
+				if(skipped_keys[k])
+					continue
 				D.vars[k] = v
 			
 			return D
@@ -61,6 +112,8 @@ json
 		deviants()
 			var/alist/deviants = alist()
 			for(var/k,v in vars.Copy())
+				if(skipped_keys[k])
+					continue
 				if(vars[k] != initial(vars[k]))
 					deviants[k] = v
 			
@@ -98,7 +151,7 @@ json
  */
 var/static
 
-	alist/READ_ONLY = list(
+	alist/READ_ONLY = alist(
 		"address",
 		"authenticate",
 		"appearance",
@@ -122,11 +175,11 @@ var/static
 		"timezone",
 	)
 	
-	alist/EXCLUDE_VARS = list(
+	alist/EXCLUDE_VARS = alist(
 		"vars",
 	)
 
-	alist/DATUM_VARS = list(
+	alist/DATUM_VARS = alist(
 		"parent_type",
 		"tag",
 		"type",

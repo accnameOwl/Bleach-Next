@@ -32,7 +32,7 @@ mob/monster
 		..(loc)
 		home_loc = loc
 
-		monster_table.apply(json_id, src)
+		json_monsters.apply(json_id, src)
 
 		step_rand_loop()
 

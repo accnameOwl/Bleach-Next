@@ -1,79 +1,84 @@
 /**
  * Static data tables, decoded from ./dependencies/json/.
  *
- * Each file is one json object: {"<id>": {<var>: <value>, ...}, ...}
- * Every entry is decoded into a /json/template subtype, which declares the vars an entry may set.
+ * Each file is one json object: {"<json_id>": {<var>: <value>, ...}, ...}
  *
- * Tables load the first time they are used: mobs placed on the map are created
- * before world/New(), and need their data already. world/New() logs whether each table loaded.
+ * Every file has one singleton /json/table. Its type is the template: the vars it declares
+ * are the keys an entry may set. Its `allocator` (/json.alloc()) holds the decoded entries
+ * as they are, keyed by json_id, so no datum is made per entry.
+ *
+ * The singletons load as global vars, which BYOND sets up before the map's mobs are made:
+ * world/New() would be too late for them. world/New() logs how each table loaded.
  */
-var/global/json_table
-	spell_table = new("dependencies/json/spells.json", /json/template/spell)
-	monster_table = new("dependencies/json/monsters.json", /json/template/monster)
-	npc_table = new("dependencies/json/npc.json", /json/template/npc)
-	player_table = new("dependencies/json/player.json", /json/template/player)
+var/global/json/table
+	spell/json_spells = new /json/table/spell("dependencies/json/spells.json")
+	monster/json_monsters = new /json/table/monster("dependencies/json/monsters.json")
+	npc/json_npcs = new /json/table/npc("dependencies/json/npc.json")
+	player/json_players = new /json/table/player("dependencies/json/player.json")
 
 
-json_table
-	var
-		path
-		entry_type					// the /json/template type each entry decodes into
-		alist/entries = null		// id -> /json/template. null until loaded.
+json/table
+	var/tmp/source // path of the json file
 
-	New(path, entry_type)
-		src.path = path
-		src.entry_type = entry_type
-
-	proc
-		// (Re)decodes the file. returns the number of entries, 0 on failure.
+	New(source)
+		src.source = source
 		load()
-			entries = alist()
-			if(!fexists(path))
-				world.log << "json_table: could not locate file [path]"
-				return 0
-			var/alist/data = json_decode(file2text(path))
-			for(var/id, value in data)
-				var/json/template/entry = new entry_type
-				entry.decode(json_encode(value))
-				entries[id] = entry
-			return length(entries)
 
-		// returns the number of entries, loading the file if it isn't yet.
-		loaded()
-			if(isnull(entries))
-				load()
-			return length(entries)
-
-		// returns the /json/template for `id`, or null.
-		get(id)
-			if(isnull(entries))
-				load()
-			return id && entries[id]
-
-		// Sets the vars of entry `id` on `D`. returns D, or null if there is no such entry.
-		apply(id, datum/D)
-			var/json/template/entry = get(id)
-			return entry?.apply(D)
-
-
-/**
- * An entry of a /json_table.
- * Unlike /json.push(), apply() only sets the vars the json entry had,
- * so anything an entry leaves out keeps the value the datum's type gives it.
- */
-json/template
 	proc
-		// returns: D after apply
-		apply(datum/D)
-			for(var/k, v in deviants() - READ_ONLY - EXCLUDE_VARS)
-				if(k in D.vars)
-					D.vars[k] = v
-				else
-					world.log << "[type]: [D.type] has no var \"[k]\""
+		// (Re)decodes `source` into the allocator. returns the number of entries, 0 on failure.
+		load()
+			allocator = alist()
+			if(!fexists(source))
+				world.log << "[type]: could not locate file [source]"
+				return 0
+			alloc(file(source))
+
+			// warn once about keys the template doesn't declare: apply() skips them
+			for(var/json_id, entry in allocator)
+				for(var/k in entry)
+					if(!is_template_key(k))
+						world.log << "[source]: \"[json_id]\" has a key that [type] doesn't declare: \"[k]\""
+			return length(allocator)
+
+		// Whether `key` is one of the template's vars (and not one of /json's own).
+		is_template_key(key)
+			return (key in vars) && issaved(vars[key]) && !skipped_keys[key]
+
+		/**
+		 * Sets the values of entry `json_id` on `D`.
+		 * Only keys the entry has are set, so anything it leaves out keeps the value D's type gives it.
+		 * returns D, or null if there is no such entry.
+		 */
+		apply(json_id, datum/D)
+			var/alist/entry = json_id && allocator[json_id]
+			if(!entry)
+				return null
+			for(var/k, v in entry)
+				if(!is_template_key(k))
+					continue
+				if(!(k in D.vars))
+					world.log << "[source]: \"[json_id]\" sets \"[k]\", but [D.type] has no such var"
+					continue
+				D.vars[k] = convert(k, v)
 			return D
 
+		// One value of entry `json_id`, for when there is no datum to apply it to. null if it isn't set.
+		get(json_id, key)
+			var/alist/entry = json_id && allocator[json_id]
+			if(!entry || isnull(entry[key]))
+				return null
+			return convert(key, entry[key])
 
-json/template/monster
+		/**
+		 * Turns a decoded value into the value set on a datum. Override for values json can't hold.
+		 * Lists in the allocator are shared by every datum they are applied to: copy them here
+		 * if a datum may change its own.
+		 */
+		convert(key, value)
+			return value
+
+
+json/table/monster
 	var
 		name
 		level
@@ -91,12 +96,12 @@ json/template/monster
 		reward_health
 		reward_reiatsu
 
-json/template/npc
+json/table/npc
 	var
 		name
 		level
 
-json/template/player
+json/table/player
 	var
 		level
 		race

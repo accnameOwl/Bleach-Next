@@ -35,21 +35,26 @@ mob
 		 */
 		start_cast(spell_type)
 			var/spell/S = spell_type
-			var/json/template/spell/data = spell_data(spell_type)
-			var/spell_name = data?.name || initial(S.name)
+			var/spell_name = spell_value(spell_type, "name") || initial(S.name)
 			if(is_dead)
 				return FALSE
 			if(spell_cooldown(spell_type))
 				client?.chat("log", "[spell_name] is not ready.")
 				return FALSE
-			var/cost = isnull(data?.cost) ? initial(S.cost) : data.cost
+			var/cost = spell_value(spell_type, "cost")
+			if(isnull(cost))
+				cost = initial(S.cost)
 			if(mana < cost)
 				client?.chat("log", "Not enough reishi to cast [spell_name].")
 				return FALSE
 
+			var/cooldown = spell_value(spell_type, "cooldown")
+			if(isnull(cooldown))
+				cooldown = initial(S.cooldown)
+
 			mana -= cost
 			client?.dirty_stat("mana")
-			spell_cooldown_update(spell_type, isnull(data?.cooldown) ? initial(S.cooldown) : data.cooldown)
+			spell_cooldown_update(spell_type, cooldown)
 			return TRUE
 
 		/**
@@ -106,20 +111,20 @@ mob
 				return
 			force_step(Dir, dist)
 
-// The spell table entry for `spell_type` (by its `id`), or null.
-proc/spell_data(spell_type)
+// The value `spell_type` has for `key` in spells.json (by the spell's `id`), or null if it isn't set.
+proc/spell_value(spell_type, key)
 	var/spell/S = spell_type
-	return spell_table.get(initial(S.id))
+	return json_spells.get(initial(S.id), key)
 
 /**
- * A spell's entry in spells.json, keyed by the spell's `id`.
+ * The template of spells.json: each entry is keyed by a spell's `id`.
  * Only vars an entry has are set on the spell; the rest keep the spell type's values.
  * A var that only some spells have (e.g. knockback) goes on those spells' entries only.
  *
  * Times are in deciseconds, distances in pixels.
  * damage_type is "physical" or "magic"; damage_multiplier is {"physical": x, "magic": y}.
  */
-json/template/spell
+json/table/spell
 	var
 		name
 		cost
@@ -133,17 +138,17 @@ json/template/spell
 		knockback		// /spell/hado_31_shakkaho and subtypes
 		smoke_scale		// /spell/hado_31_shakkaho and subtypes
 
-	apply(spell/S)
-		..()
-		// json has no number keys or constants: turn the names into TYPE_* values
-		if(!isnull(damage_type))
-			S.damage_type = damage_type_from_name(damage_type)
-		if(!isnull(damage_multiplier))
-			S.damage_multiplier = alist(
-				(TYPE_PHYSICAL) = damage_multiplier["physical"] || 0,
-				(TYPE_MAGIC) = damage_multiplier["magic"] || 0,
-			)
-		return S
+	// json has no number keys or constants: turn the names into TYPE_* values
+	convert(key, value)
+		switch(key)
+			if("damage_type")
+				return damage_type_from_name(value)
+			if("damage_multiplier") // a new alist per spell, keyed by TYPE_*
+				return alist(
+					(TYPE_PHYSICAL) = value["physical"] || 0,
+					(TYPE_MAGIC) = value["magic"] || 0,
+				)
+		return value
 
 	proc/damage_type_from_name(type_name)
 		switch(type_name)
@@ -176,7 +181,7 @@ spell
 		start_time
 		end_time = 0
 
-		// The values below are defaults: each spell's own come from its entry in spells.json (see /json/template/spell).
+		// The values below are defaults: each spell's own come from its entry in spells.json (see /json/table/spell).
 		cost = 0 // reishi(mana) per cast.
 		cooldown = 0
 		range = 0
@@ -205,7 +210,7 @@ spell
 
 	New(pixloc/loc, Dir, mob/caster, time=world.time)
 		. = ..()
-		spell_table.apply(id, src) // values from spells.json, before they are used below
+		json_spells.apply(id, src) // values from spells.json, before they are used below
 		src.pixloc = loc
 		src.origin = src.pixloc
 		src.owner = caster

@@ -8,4 +8,4 @@
 #define SPAWN_LOC_SHINIGAMI
 #define SPAWN_LOC_VAIZARD
 
-#define NEW_PLAYER_LOC  10,7,19
+#define NEW_PLAYER_LOC  11,4,4

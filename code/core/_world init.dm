@@ -25,10 +25,11 @@ world
 		Tickers += auctioneer
 
 		// static data tables (code/core/json_data.dm)
-		log_message += "Loaded spells: [spell_table.loaded() ? "OK" : "Error"]<br>"
-		log_message += "Loaded monsters: [monster_table.loaded() ? "OK" : "Error"]<br>"
-		log_message += "Loaded npcs: [npc_table.loaded() ? "OK" : "Error"]<br>"
-		log_message += "Loaded player defaults: [player_table.loaded() ? "OK" : "Error"]<br>"
+		// (loaded as global vars, before the map: see code/core/json_data.dm)
+		log_message += "Loaded spells: [length(json_spells.allocator) ? "OK" : "Error"]<br>"
+		log_message += "Loaded monsters: [length(json_monsters.allocator) ? "OK" : "Error"]<br>"
+		log_message += "Loaded npcs: [length(json_npcs.allocator) ? "OK" : "Error"]<br>"
+		log_message += "Loaded player defaults: [length(json_players.allocator) ? "OK" : "Error"]<br>"
 
 
 		///////////////////////////////////////

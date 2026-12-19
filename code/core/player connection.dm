@@ -84,7 +84,7 @@ mob
 			init_new_character()
 				make_human()
 				loc = locate(NEW_PLAYER_LOC)
-				player_table.apply("new-player", src)
+				json_players.apply("new-player", src)
 
 			get_verbs()
 				if(admin)

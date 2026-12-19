@@ -45,8 +45,7 @@ mob/castable/verb/Kurohitsugi()
 	set category = "Attacks"
 	set name = "Hado #90: Kurohitsugi"
 
-	var/json/template/spell/data = spell_data(/spell/hado_90_kurohitsugi)
-	var/mob/victim = closest_spell_target(data?.range || 0)
+	var/mob/victim = closest_spell_target(spell_value(/spell/hado_90_kurohitsugi, "range") || 0)
 	if(!victim)
 		client?.chat("log", "No target within range.")
 		return

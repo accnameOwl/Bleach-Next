@@ -91,9 +91,64 @@ See [docs/Build tools.md](docs/Build%20tools.md) for details.
 
 ## Roadmap
 
+### Systems
+
 - [x] Core click and interaction framework
 - [x] Aura and equipment foundation
-- [ ] *[Next system]*
+- [x] Spell framework: projectiles, beams with trails, stuns, knockback, cooldowns and reishi costs
+- [x] Data tables: spells, monsters, NPCs and player defaults loaded from `dependencies/json/`
+- [ ] Quest system
+
+### Spells
+
+- [x] Hollow: Bala
+- [x] Zanpakuto: Getsuga Tensho, Getsuga Tensho (black), Nake
+- [x] Hado: #4 Byakurai, #31 Shakkaho, #33 Sokatsui, #63 Raikoho, #90 Kurohitsugi
+- [ ] Hado: #88 Hiryugekizokushintenraiho, #91 Senjukotentaiho, #96 Ittokaso, #99 Goryutenmetsu
+- [ ] Bakudo: #1 Sai, #39 Enkosen, #61 Rikujokoro, #75 Gochutekkan
+- [ ] Shunpo
+- [ ] Hollow: Cero, Gran Rey Cero
+- [ ] Zanpakuto: Getsuga Jujisho
+- [ ] Shikai and Bankai releases
+- [ ] Quincy: Ransotengai, Letzt Stil, Vollständig, Sankt Zwinger, Blut
+
+### Classes
+
+- [x] Human (starting race)
+- [x] Shinigami: joined through the Shinigami teacher, with Gotei 13 squads
+- [x] Quincy: joined through the Quincy Elder
+- [ ] Bounto: Rantao (the Bounto teacher) has no dialogue yet
+- [ ] Hollow and Arrancar
+- [ ] Vaizard: needs conditions and a test to become one
+
+### NPCs
+
+- [x] Shinigami teacher (Kyōraku Akina): introduction and joining a squad
+- [x] Quincy Elder (Sōken Ishida): becoming a Quincy
+- [x] Services: barber, clothing store, doctor, shopkeepers
+- [x] Byakuya Kuchiki: challenge with a one-time reward
+- [x] Retsu Unohana: heals the player
+- [ ] Teachers with real dialogue: Rantao, Ryūken Ishida, Hirako Shinji, Urahara Kisuke
+- [ ] Story NPCs: Sōsuke Aizen, Kaname Tōsen
+
+### Monsters
+
+- [x] Hollows: Demi-Hollow, Hollow, Large Hollow, Menos Grande
+- [x] Shinigami: easy, medium, hard, lieutenant, captain
+- [x] Arrancar: attack and reiatsu types
+- [x] Bosses: Byakuya, Zaraki, Grimmjow, Ulquiorra
+- [ ] Vasto Lorde and Quincy: stats are in `monsters.json`, but they still need an icon and AI settings
+
+### Game loop
+
+- [x] Talking to NPCs, with dialogue depending on the player's race
+- [x] Choosing a class through its teacher
+- [ ] Quests from teachers
+- [ ] Training and unlocking spells through teachers
+- [ ] Progression into Shikai, Bankai and Vaizard
+
+### Story
+
 - [ ] *[Saga 1 content]*
 - [ ] *[Later arcs]*
 
@@ -109,4 +164,4 @@ This project is developed solo and is not open to outside contributions. Feel fr
 
 ## Contact
 
-**[Your Name]** · [GitHub](https://github.com/<your-username>) · [LinkedIn](https://linkedin.com/in/<your-profile>) · [Email](mailto:you@example.com)
+**Owl** · [GitHub](https://github.com/accnameOwl) · [BYOND](https://www.byond.com/members/Tafe) · [Discord](https://discord.gg/6ARU6FcHVQ)|owl5420 · [Email](mailto:owl22819@gmail.com)
